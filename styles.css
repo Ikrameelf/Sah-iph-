@@ -309,3 +309,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .notebook-cell{min-width:0;padding:11px;border:1px solid #38333b;border-radius:10px;background:#17161c}.notebook-cell-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#cdaeb2;font-size:9px;font-weight:900;letter-spacing:1px}.notebook-cell-head div{display:flex;gap:5px}.notebook-cell-head button{width:30px;height:30px;border:1px solid #48404a;border-radius:6px;background:#242129;color:#eee}
 .notebook-cell textarea{display:block;width:100%;min-height:120px;resize:vertical;box-sizing:border-box;padding:10px;border:1px solid #39343e;border-radius:7px;background:#101014;color:#f4f0f1;font:inherit;font-size:13px;line-height:1.5}
 .notebook-result{margin:12px 0;padding:18px;border:1px solid #a34a52;border-radius:10px;background:#28171b;color:#fff;font-size:18px;font-weight:800;white-space:pre-wrap;overflow-wrap:anywhere}.notebook-section{grid-column:1/-1}
+
+
+/* Carnet compact façon tableau, cellules alignées et texte enrichi */
+.notebook-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+.notebook-cell{padding:7px;border-radius:7px;display:flex;flex-direction:column;gap:4px}
+.notebook-cell-head{margin:0 0 2px;font-size:8px}
+.notebook-cell-head button{width:25px;height:25px}
+.notebook-editor{min-width:0;min-height:105px;max-height:260px;overflow:auto;box-sizing:border-box;padding:8px;border:1px solid #39343e;border-radius:5px;background:#101014;color:#f4f0f1;font:inherit;font-size:12px;line-height:1.45;text-align:justify;overflow-wrap:anywhere;white-space:pre-wrap;outline:none}
+.notebook-editor:empty:before{content:attr(data-placeholder);color:#777;pointer-events:none}
+.notebook-editor:focus{border-color:#a34a52;box-shadow:0 0 0 1px #a34a52}
+.notebook-format{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:8px;border:1px solid #343039;border-radius:8px;background:#151419;color:#aaa;font-size:10px}
+.notebook-format button{min-width:30px;min-height:30px;padding:3px 8px;border:1px solid #514951;border-radius:5px;background:#242129;color:#fff;font-size:11px}
+.notebook-format button[data-note-value]{background:var(--swatch);color:#242129;font-weight:900}
+.notebook-format .format-divider{height:22px;border-left:1px solid #514951;margin:0 3px}
+@media(max-width:620px){.notebook-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.notebook-cell{padding:6px}.notebook-editor{min-height:100px;padding:7px;font-size:11px}}
+@media(max-width:360px){.notebook-grid{grid-template-columns:1fr}}
