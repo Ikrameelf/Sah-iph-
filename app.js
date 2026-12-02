@@ -50,12 +50,12 @@ function cleanNoteHtml(value){const doc=new DOMParser().parseFromString(String(v
 let notebookEditingId=null;
 const notebookStillLoading=new Set();
 function notebookEpisodeInfo(cell){
- const raw=String(cell.text||cell.html||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\\s+/g," ").trim();
- const patterns=[/(?:^|\\s)(S(?:aison\\s*)?0*(\\d{1,2})\\s*[- ]?E(?:pisode\\s*)?0*(\\d{1,3}))(?:\\b|\\s|$)/i,/(?:^|\\s)(?:saison\\s+0*(\\d{1,2})\\s*[,·-]?\\s*épisode\\s+0*(\\d{1,3}))(?:\\b|\\s|$)/i];
+ const raw=String(cell.text||cell.html||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
+ const patterns=[/(?:^|\s)(S(?:aison\s*)?0*(\d{1,2})\s*[- ]?E(?:pisode\s*)?0*(\d{1,3}))(?:\b|\s|$)/i,/(?:^|\s)(?:saison\s+0*(\d{1,2})\s*[,·-]?\s*épisode\s+0*(\d{1,3}))(?:\b|\s|$)/i];
  let match=null;for(const pattern of patterns){match=raw.match(pattern);if(match)break;}if(!match)return null;
- const season=Number(match[2]||match[1].match(/saison\\s*0*(\\d+)/i)?.[1]),episode=Number(match[3]||match[1].match(/e(?:pisode)?\\s*0*(\\d+)/i)?.[1]);if(!season||!episode)return null;
- const title=raw.slice(0,match.index).replace(/[\\s:|–—-]+$/,"").trim();if(!title)return null;
- const norm=v=>String(v||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
+ const season=Number(match[2]||match[1].match(/saison\s*0*(\d+)/i)?.[1]),episode=Number(match[3]||match[1].match(/e(?:pisode)?\s*0*(\d+)/i)?.[1]);if(!season||!episode)return null;
+ const title=raw.slice(0,match.index).replace(/[\s:|–—-]+$/,"").trim();if(!title)return null;
+ const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
  const item=state.items.find(x=>x.type==="tv"&&x.tmdbId&&norm(x.name)===norm(title))||state.items.find(x=>x.type==="tv"&&x.tmdbId&&norm(title).startsWith(norm(x.name)+" "));
  return item?{item,season,episode,key:String(item.tmdbId)+":"+season+":"+episode}:null;
 }
