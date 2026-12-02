@@ -352,3 +352,4 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .notebook-result.is-revealing .notebook-result-inner{animation:notebookReveal .42s cubic-bezier(.2,.8,.2,1) both}
 @keyframes notebookReveal{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.notebook-result.is-revealing .notebook-result-inner{animation:none}}
+\n/* Images paysage des épisodes dans les cases du carnet */\n.notebook-episode-art{width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#111;margin:2px 0 5px}.notebook-episode-art img{display:block;width:100%;height:100%;object-fit:cover}\n
