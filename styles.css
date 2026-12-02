@@ -339,3 +339,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 /* Barre de mise en forme directement dans la case active */
 .notebook-cell-format{margin:0 0 5px;padding:5px;gap:4px;position:sticky;top:6px;z-index:3;box-shadow:0 3px 10px rgba(0,0,0,.25)}.notebook-cell-format span{font-size:9px}.notebook-cell-format button{min-width:28px;min-height:30px;padding:2px 6px}.notebook-cell-format .format-divider{height:18px}
 @media(max-width:620px){.notebook-cell-format{gap:3px;padding:4px}.notebook-cell-format button{min-width:27px;min-height:32px;padding:2px 5px}}
+
+/* Tirage du carnet : carte de résultat mise en scène */
+.notebook-result{position:relative;overflow:hidden;margin:18px 0 22px;padding:0;border:1px solid rgba(198,133,145,.48);border-radius:16px;background:radial-gradient(ellipse at 50% 0%,rgba(163,74,82,.24),transparent 65%),linear-gradient(145deg,#241a22,#17151c 72%);box-shadow:0 12px 30px rgba(0,0,0,.24);text-align:center;white-space:normal}
+.notebook-result:before,.notebook-result:after{content:"✧";position:absolute;color:rgba(235,190,197,.45);font-size:25px;pointer-events:none}.notebook-result:before{top:15px;left:18px}.notebook-result:after{right:18px;bottom:68px;font-size:19px}
+.notebook-result-inner{position:relative;z-index:1;max-width:620px;margin:auto;padding:25px 18px 20px}
+.notebook-result-icon{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 10px;border:1px solid rgba(224,167,177,.45);border-radius:50%;background:rgba(163,74,82,.18);color:#f0c4cb;font-size:23px}
+.notebook-result-kicker{margin:0 0 10px;color:#d7aab2;font-size:9px;font-weight:800;letter-spacing:2.2px}
+.notebook-result-text{max-width:560px;margin:0 auto 18px;color:#fff4f5;font-size:clamp(17px,3vw,23px);font-weight:750;line-height:1.45;overflow-wrap:anywhere;text-wrap:pretty}
+.notebook-redraw{min-height:38px;padding:8px 16px;border:1px solid rgba(222,164,175,.55);border-radius:999px;background:rgba(163,74,82,.18);color:#f5dce0;font:inherit;font-size:10px;font-weight:800;letter-spacing:.7px;cursor:pointer;transition:background .2s,transform .2s}
+.notebook-redraw:active{transform:scale(.97);background:rgba(163,74,82,.34)}
+.notebook-result.is-revealing .notebook-result-inner{animation:notebookReveal .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes notebookReveal{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.notebook-result.is-revealing .notebook-result-inner{animation:none}}
