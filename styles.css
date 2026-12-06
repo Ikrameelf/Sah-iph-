@@ -542,3 +542,31 @@ body{background:radial-gradient(ellipse at 50% -8%,#48242f 0,transparent 42%),ra
  .add-btn{padding:0 11px;font-size:9px}
  .library-item{gap:9px;padding:9px}
 }
+
+
+/* ── Organisation fonctionnelle des espaces ── */
+.library-disclosure[open]>.library-disclosure-summary{position:relative}
+.library-disclosure[open]>.library-disclosure-summary:after{content:"CATALOGUE OUVERT";display:inline-flex;align-items:center;margin:10px 0 0;padding:5px 9px;border:1px solid #e46b7240;border-radius:999px;color:#f0a18d;font-size:9px;font-weight:800;letter-spacing:1px}
+.library-disclosure-content{display:flex;flex-direction:column;gap:18px}
+.library-disclosure-content>.search-filter{order:0;margin:0}
+.library-disclosure-content>.search-add{order:1}
+.library-disclosure-content>#api-hint{order:2;margin:-10px 0 0}
+.library-disclosure-content>.search-results-tools{order:3}
+.library-disclosure-content>#search-results{order:4}
+.library-disclosure-content>.journey-disclosure{order:5;margin:2px 0 0}
+.library-disclosure-content>.library-toolbar{order:6;margin:0}
+.library-disclosure-content>.library-browser{order:7}
+.library-import-tools{order:8;margin-top:2px;border:1px solid #ffffff14;border-radius:14px;background:#ffffff05;overflow:hidden}
+.library-import-tools>summary{cursor:pointer;list-style:none;padding:14px 16px;color:#d7c3ca;font-size:11px;font-weight:800;letter-spacing:.7px}
+.library-import-tools>summary::-webkit-details-marker{display:none}
+.library-import-tools>summary:after{content:"＋";float:right;color:#f0a18d;font-size:16px}
+.library-import-tools[open]>summary:after{content:"−"}
+.library-import-tools .import-row{padding:0 14px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.library-import-tools .import-btn{display:flex;align-items:center;justify-content:center;min-height:42px;text-align:center;line-height:1.4}
+#history-section{margin-top:24px}
+#suggestions-section{margin-top:14px}
+@media(max-width:600px){
+ .library-disclosure-content{gap:14px}
+ .library-import-tools .import-row{grid-template-columns:minmax(0,1fr)}
+ .library-import-tools>summary{padding:13px}
+}
