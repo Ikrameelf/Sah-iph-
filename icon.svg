@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="104" fill="#e50914"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="360" font-weight="900" fill="#fff">S</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9ab8"/>
+      <stop offset=".52" stop-color="#e8467c"/>
+      <stop offset="1" stop-color="#ffb49d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#rose)"/>
+  <path d="M256 422c-10 0-19-3.6-26.4-10.4C145.6 335.2 88 286.6 88 209.5 88 153.4 130.6 112 184 112c29.9 0 56.8 15.9 72 41.9C271.2 127.9 298.1 112 328 112c53.4 0 96 41.4 96 97.5 0 77.1-57.6 125.7-141.6 202.1-7.4 6.8-16.4 10.4-26.4 10.4Z" fill="#fff" opacity=".97"/>
+  <path d="M226 178.5c0-7.5 8.2-12.1 14.6-8.2l67.8 41.5c6.3 3.8 6.3 13 0 16.8l-67.8 41.5c-6.4 3.9-14.6-.7-14.6-8.2V178.5Z" fill="#e8467c"/>
+  <path d="M393 92c3.4 9.8 6.2 12.6 16 16-9.8 3.4-12.6 6.2-16 16-3.4-9.8-6.2-12.6-16-16 9.8-3.4 12.6-6.2 16-16Z" fill="#fff0d8"/>
+</svg>
