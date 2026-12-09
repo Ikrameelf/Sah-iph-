@@ -952,3 +952,58 @@ html:not([data-theme="plum"]) #notebook-section #notebook-sort {
   background: #fff;
   border-color: #cdbbbf;
 }
+
+
+/* Carte au trésor — parchemin rose poudré, lisible et adapté aux petits écrans */
+.adventure-dialog{background:#f7e8eb;color:#563d46;overscroll-behavior:contain}
+.adventure-shell{padding:clamp(12px,2.2vw,28px);background-color:#f7e8eb;background-image:radial-gradient(ellipse at 10% 12%,#fff9f4 0 2%,transparent 34%),radial-gradient(ellipse at 88% 76%,#e8c5ce55 0 2%,transparent 36%),repeating-linear-gradient(2deg,#95677708 0 1px,transparent 1px 5px)}
+.adventure-header h2{color:#75495b}
+.adventure-header p:last-child{color:#876575}
+.treasure-builder,.treasure-map-area,.treasure-map-settings,.treasure-gallery{max-width:980px;padding:clamp(13px,2vw,22px);border:1px solid #dcb9c5;border-radius:18px;background:#fff8f8;box-shadow:0 7px 22px #80566b12}
+.treasure-builder-intro{color:#89576d}
+.treasure-builder-intro small{color:#876b78}
+.treasure-builder-fields label,.treasure-step-detail label{color:#704e5c}
+.treasure-builder-fields input,.treasure-builder-fields select,.treasure-builder-fields textarea,.treasure-step-detail input,.treasure-step-detail select,.treasure-step-detail textarea{border-color:#d9b8c4;background:#fffdfd;color:#49343e;font-size:14px}
+.adventure-dialog .primary{background:linear-gradient(135deg,#bd8199,#dba8b8);color:#fff;border:1px solid #b87591}
+.adventure-dialog .secondary{background:#f5e5ea;color:#75495b;border:1px solid #d9b7c3}
+.treasure-map-area{background-color:#f3e1df;background-image:radial-gradient(ellipse at 16% 24%,#d7aebc35 0 8%,transparent 9%),radial-gradient(ellipse at 82% 72%,#c88fa52b 0 10%,transparent 11%),repeating-linear-gradient(28deg,transparent 0 34px,#9e687d10 35px 36px);border:2px solid #d3a9b8}
+.treasure-map-compass{border-color:#c58da3;color:#a36680}
+.treasure-map-path{max-width:760px;gap:12px;padding:12px 20px 24px 62px}
+.treasure-map-path:before{left:28px;border-color:#c48ba2}
+.treasure-start,.treasure-chest{color:#985d76}
+.treasure-stop{min-height:76px;border-color:#d7adbb;background:#fff8f7;box-shadow:0 4px 12px #82566a12}
+.treasure-stop.is-current{border-color:#bd7895;animation:none;box-shadow:0 0 0 3px #d9a9bb35}
+.treasure-stop.is-done{background:#f5e5e9;border-color:#c58da3}
+.treasure-island{background:radial-gradient(ellipse at 50% 70%,#dfb6bf 0 35%,#b5bca8 36% 54%,#f0d9ce 55% 67%,transparent 68%)}
+.treasure-island-number{background:#b97893}
+.treasure-stop-copy small{color:#9a6d80}
+.treasure-stop-copy strong{color:#563d46;font-size:clamp(15px,2vw,19px)}
+.treasure-stop-copy>span{color:#806571;font-size:11px}
+.treasure-step-detail{max-width:760px;border-color:#dcb9c5;background:#fff9f8}
+.treasure-detail-head h3{color:#634452}
+.treasure-step-hint{color:#806571}
+.treasure-reward-open{color:#674657}
+.treasure-reward-open p{color:#806571}
+.treasure-badge{border-color:#c58da3;color:#965c76}
+.treasure-map-settings summary,.treasure-gallery-item{color:#75495b}
+.treasure-gallery-item{border-color:#ead3da}
+@media(max-width:600px){
+ .adventure-shell{padding:12px 10px 24px}
+ .adventure-header{margin-bottom:12px}
+ .adventure-header h2{font-size:clamp(27px,8vw,34px)}
+ .treasure-builder,.treasure-map-area,.treasure-map-settings,.treasure-gallery{margin-bottom:12px;border-radius:14px}
+ .treasure-builder-fields{grid-template-columns:1fr 1fr;gap:9px}
+ .treasure-reward-field{grid-column:1/-1}
+ .treasure-builder-fields label{font-size:9px}
+ .treasure-builder-fields input,.treasure-builder-fields select,.treasure-builder-fields textarea{padding:10px;font-size:14px}
+ .treasure-map-path{padding:10px 2px 18px 43px;gap:10px}
+ .treasure-map-path:before{left:19px}
+ .treasure-island{flex-basis:50px;width:50px;height:50px}
+ .treasure-poster{width:30px;height:43px}
+ .treasure-stop{gap:8px;min-height:68px;padding:7px}
+ .treasure-stop-copy strong{font-size:14px}
+ .treasure-stop-copy>span{font-size:10px}
+ .treasure-step-detail{margin-top:12px;padding:12px}
+ .treasure-detail-actions{gap:6px}
+ .treasure-detail-actions button{flex:1 1 100%}
+}
