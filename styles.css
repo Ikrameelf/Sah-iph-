@@ -1063,3 +1063,7 @@ html[data-theme="plum"] .treasure-create-status{color:#e5abc3}
 html:not([data-theme="plum"]) .treasure-create-status{color:#75495b}
 .treasure-create-status{min-height:1.4em;margin-top:8px;font-size:12px}
 .treasure-map-area[data-ready="true"]{outline:2px solid #c7839f;outline-offset:3px}
+
+/* Carte au trésor — synopsis et quête par étape */
+.treasure-synopsis,.treasure-quest{margin:12px 0;padding:12px 14px;border:1px solid #dcb9c5;border-radius:12px;background:#f8e9ed;color:#634452}.treasure-synopsis strong,.treasure-quest strong{display:block;margin-bottom:5px;color:#965c76;font-size:12px}.treasure-synopsis p,.treasure-quest p{margin:0;color:#705661;font-size:13px;line-height:1.55}.treasure-stop[aria-pressed="true"]{outline:2px solid #bd7895;outline-offset:2px}
+html[data-theme="plum"] .treasure-synopsis,html[data-theme="plum"] .treasure-quest{background:#382633;border-color:#79516a;color:#f4e3eb}html[data-theme="plum"] .treasure-synopsis strong,html[data-theme="plum"] .treasure-quest strong{color:#e5abc3}html[data-theme="plum"] .treasure-synopsis p,html[data-theme="plum"] .treasure-quest p{color:#e6ced9}
