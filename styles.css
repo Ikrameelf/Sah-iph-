@@ -1007,3 +1007,59 @@ html:not([data-theme="plum"]) #notebook-section #notebook-sort {
  .treasure-detail-actions{gap:6px}
  .treasure-detail-actions button{flex:1 1 100%}
 }
+
+
+/* Carte au trésor — vrai thème sombre rose/prune, contrasté */
+html[data-theme="plum"] .adventure-dialog{background:#1b1119;color:#f7e8ef;color-scheme:dark}
+html[data-theme="plum"] .adventure-shell{background-color:#1b1119;background-image:radial-gradient(ellipse at 10% 12%,#6e3b5140 0 2%,transparent 34%),radial-gradient(ellipse at 88% 76%,#8d526d24 0 2%,transparent 36%),repeating-linear-gradient(2deg,#f6dce508 0 1px,transparent 1px 5px)}
+html[data-theme="plum"] .adventure-header h2{color:#f5dce7}
+html[data-theme="plum"] .adventure-header p:last-child{color:#c6a3b4}
+html[data-theme="plum"] .adventure-dialog .close{background:#35202e;border-color:#694257;color:#f5dce7}
+html[data-theme="plum"] .treasure-builder,
+html[data-theme="plum"] .treasure-map-area,
+html[data-theme="plum"] .treasure-map-settings,
+html[data-theme="plum"] .treasure-gallery{background:#281b26;border-color:#694257;color:#f4e3eb;box-shadow:0 10px 28px #0005}
+html[data-theme="plum"] .treasure-builder-intro{color:#f0c5d6}
+html[data-theme="plum"] .treasure-builder-intro small{color:#c6a3b4}
+html[data-theme="plum"] .treasure-builder-fields label,
+html[data-theme="plum"] .treasure-step-detail label{color:#e2c4d2}
+html[data-theme="plum"] .treasure-builder-fields input,
+html[data-theme="plum"] .treasure-builder-fields select,
+html[data-theme="plum"] .treasure-builder-fields textarea,
+html[data-theme="plum"] .treasure-step-detail input,
+html[data-theme="plum"] .treasure-step-detail select,
+html[data-theme="plum"] .treasure-step-detail textarea{background:#19121a!important;color:#fff0f6!important;border-color:#70485d!important}
+html[data-theme="plum"] .adventure-dialog .primary{background:linear-gradient(135deg,#a95f7e,#c7839f);border-color:#d397b1;color:#fff}
+html[data-theme="plum"] .adventure-dialog .secondary{background:#3a2635;border-color:#79516a;color:#f5dce7}
+html[data-theme="plum"] .treasure-map-area{background-color:#35232f;background-image:radial-gradient(ellipse at 16% 24%,#c47e9b22 0 8%,transparent 9%),radial-gradient(ellipse at 82% 72%,#a45c7b20 0 10%,transparent 11%),repeating-linear-gradient(28deg,transparent 0 34px,#f5dce609 35px 36px);border-color:#87536d}
+html[data-theme="plum"] .treasure-map-compass{border-color:#a96c87;color:#e3a9c2}
+html[data-theme="plum"] .treasure-map-path:before{border-color:#b87996}
+html[data-theme="plum"] .treasure-start,
+html[data-theme="plum"] .treasure-chest{color:#e3a9c2}
+html[data-theme="plum"] .treasure-stop{background:#241923;border-color:#654257;box-shadow:0 5px 16px #0004}
+html[data-theme="plum"] .treasure-stop.is-current{border-color:#d28eaa;box-shadow:0 0 0 3px #d28eaa30}
+html[data-theme="plum"] .treasure-stop.is-done{background:#3a2932;border-color:#a77b91}
+html[data-theme="plum"] .treasure-stop.is-locked{opacity:.55}
+html[data-theme="plum"] .treasure-island{background:radial-gradient(ellipse at 50% 70%,#95647a 0 35%,#61786b 36% 54%,#b58a91 55% 67%,transparent 68%)}
+html[data-theme="plum"] .treasure-island-number{background:#b96f90;color:#fff}
+html[data-theme="plum"] .treasure-fog{background:#211923c9;color:#f6dce8}
+html[data-theme="plum"] .treasure-stop-copy small{color:#d5a5bb}
+html[data-theme="plum"] .treasure-stop-copy strong{color:#fff0f6}
+html[data-theme="plum"] .treasure-stop-copy>span{color:#c7a9b8}
+html[data-theme="plum"] .treasure-stop>b{color:#e0a1bc}
+html[data-theme="plum"] .treasure-chest{background:#4a2d3d;border-color:#a66d88}
+html[data-theme="plum"] .treasure-step-detail{background:#241923;border-color:#684459;color:#f4e3eb}
+html[data-theme="plum"] .treasure-detail-head h3{color:#fff0f6}
+html[data-theme="plum"] .treasure-detail-head p:last-child,
+html[data-theme="plum"] .treasure-step-hint,
+html[data-theme="plum"] .treasure-reward-open p{color:#c7a9b8}
+html[data-theme="plum"] .treasure-reward-open{color:#f5dce7}
+html[data-theme="plum"] .treasure-badge{border-color:#a96c87;color:#e5abc3}
+html[data-theme="plum"] .treasure-map-settings summary,
+html[data-theme="plum"] .treasure-gallery-item{color:#f0d7e3}
+html[data-theme="plum"] .treasure-gallery-item{border-color:#543749}
+html[data-theme="plum"] .treasure-gallery-item:hover{background:#392535}
+html[data-theme="plum"] .treasure-create-status{color:#e5abc3}
+html:not([data-theme="plum"]) .treasure-create-status{color:#75495b}
+.treasure-create-status{min-height:1.4em;margin-top:8px;font-size:12px}
+.treasure-map-area[data-ready="true"]{outline:2px solid #c7839f;outline-offset:3px}
