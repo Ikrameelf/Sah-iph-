@@ -28,6 +28,23 @@
     try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
   });
 
+  /* Ouverture fiable de la carte depuis les deux navigations, même si le lien est remplacé dynamiquement. */
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href="#adventure-section"]');
+    if (!link) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const dialog = document.getElementById("adventure-map");
+    try {
+      if (typeof window.openTreasureMap === "function") window.openTreasureMap();
+      else if (dialog && typeof dialog.showModal === "function") dialog.showModal();
+      else if (dialog) dialog.setAttribute("open", "");
+    } catch (error) {
+      if (dialog) dialog.setAttribute("open", "");
+      console.error("Ouverture de la carte au trésor :", error);
+    }
+  }, true);
+
   /* Le carnet est géré par app.js : on relaie simplement le bouton de la barre mobile. */
   document.querySelector("[data-notebook-trigger]")?.addEventListener("click", () => {
     document.getElementById("notebook-open")?.click();
