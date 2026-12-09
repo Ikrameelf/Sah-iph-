@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-<link rel="stylesheet" href="./styles.css?v=203">
+<link rel="stylesheet" href="./styles.css?v=204">
 <title>Série au hasard — ton soir, ton choix</title>
 </head>
 <body>
@@ -23,6 +23,7 @@
     <nav class="main-nav" aria-label="Navigation principale">
       <a href="#home" data-nav="home" aria-current="page">Tirage</a>
       <a href="#library-section" data-nav="library-section">Bibliothèque</a>
+      <a href="#adventure-section" data-nav="adventure-section">Aventure</a>
       <a href="#history-section" data-nav="history-section">Historique</a>
       <a href="#suggestions-section" data-nav="suggestions-section">Suggestions</a>
     </nav>
@@ -187,6 +188,7 @@
       </div>
     </section>
 
+    <section class="adventure-section" id="adventure-section"><div class="adventure-teaser hidden" id="adventure-current"><div class="adventure-teaser-art">🗺️</div><div class="adventure-teaser-copy"><p class="eyebrow">Ton aventure en cours</p><h2 id="adventure-teaser-title">La carte au trésor</h2><p id="adventure-teaser-meta">Une aventure t’attend.</p><div class="adventure-progress"><span id="adventure-teaser-fill"></span></div></div><strong class="adventure-teaser-count" id="adventure-teaser-progress">0 / 0</strong><button type="button" class="primary small" id="adventure-open">Ouvrir ↗</button></div></section>
     <section class="section library" id="library-section">
       <details class="library-disclosure" id="library-disclosure" open>
         <summary class="library-disclosure-summary">
@@ -372,6 +374,7 @@
     </section>
   </main>
 
+<dialog id="adventure-map" class="adventure-dialog"><div class="adventure-shell"><header class="adventure-header"><div><p class="eyebrow">Série au hasard · quête personnelle</p><h2 id="treasure-map-title">La carte au trésor</h2><p id="treasure-map-subtitle">Prépare ton expédition.</p></div><button type="button" class="close" id="adventure-close">×</button></header><section class="treasure-builder"><div class="treasure-builder-intro">⚓ <div><strong>Préparer une expédition</strong><small>Choisis ton équipage dans ta bibliothèque.</small></div></div><div class="treasure-builder-fields"><label>Nom de l’aventure<input id="treasure-name" maxlength="70" value="Mon aventure pirate"></label><label>Nombre d’étapes<input id="treasure-step-count" type="number" min="1" max="50" value="7"></label><label>Parcours<select id="treasure-mode"><option value="mix">Films + séries</option><option value="tv">Séries uniquement</option><option value="movie">Films uniquement</option></select></label><label>Nom du trésor<input id="treasure-reward-title" maxlength="70" value="Bravo, exploratrice !"></label><label class="treasure-reward-field">Message du coffre<textarea id="treasure-reward-text" rows="2" maxlength="240">Tu as traversé toutes les îles. Le trésor est à toi !</textarea></label></div><button type="button" class="primary" id="adventure-create">Créer ma carte ✦</button></section><section class="treasure-map-area"><div class="treasure-map-compass">✥<small>N</small></div><div class="treasure-map-path" id="treasure-map-path"><div class="treasure-start">⛵ DÉPART</div><div class="treasure-chest">🔒 COFFRE FINAL</div></div><div class="treasure-step-detail" id="treasure-step-detail"><p>Crée une aventure pour découvrir ta carte.</p></div></section><section class="treasure-map-settings"><details><summary>Personnaliser le nom et la récompense</summary><div class="treasure-builder-fields"><label>Nom<input id="treasure-edit-name"></label><label>Récompense<input id="treasure-edit-reward-title"></label><label class="treasure-reward-field">Message<textarea id="treasure-edit-reward-text" rows="2"></textarea></label></div><button type="button" class="secondary" id="treasure-map-name-save">Enregistrer</button></details></section><section id="treasure-gallery" class="treasure-gallery"></section></div></dialog>
   <footer>
     <span>Tes données restent sur ton appareil</span>
     <span class="footer-heart" aria-hidden="true">♥</span>
@@ -387,6 +390,7 @@
   <a href="#library-section" data-nav="library-section">
     <span class="tab-icon" aria-hidden="true">▤</span><span>Biblio</span>
   </a>
+  <a href="#adventure-section" data-nav="adventure-section"><span class="tab-icon" aria-hidden="true">🗺</span><span>Aventure</span></a>
   <a href="#history-section" data-nav="history-section">
     <span class="tab-icon" aria-hidden="true">◷</span><span>Historique</span>
   </a>
@@ -534,7 +538,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js?v=103"></script>
-<script src="./ui.js?v=2"></script>
+<script src="./app.js?v=104"></script>
+<script src="./ui.js?v=3"></script>
 </body>
 </html>
