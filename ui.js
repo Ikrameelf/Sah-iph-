@@ -44,7 +44,7 @@
   });
 
   /* Surligne la section visible dans les deux navigations. */
-  const sections = ["home", "library-section", "history-section", "suggestions-section"]
+  const sections = ["home", "library-section", "adventure-section", "history-section", "suggestions-section"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
