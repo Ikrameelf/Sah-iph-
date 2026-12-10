@@ -531,7 +531,7 @@
 /* Enregistrement unique du service worker avec une URL stable.
    Le numéro de version est dans le contenu de sw.js, jamais dans son URL. */
 (function(){
-  var BUILD="2026-12-10-7";
+  var BUILD="2026-12-10-8";
   try{localStorage.setItem("sah-build",BUILD);}catch(e){}
   if(!("serviceWorker" in navigator)||!navigator.onLine)return;
   var target=new URL("./sw.js",location.href).href;
@@ -553,7 +553,7 @@
   });
 })();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js?v=140"></script>
+<script src="./app.js?v=141"></script>
 <script src="./ui.js?v=5"></script>
 <script src="./diag.js?v=2"></script>
 </body>
