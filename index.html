@@ -429,6 +429,7 @@
         <label class="secondary import-backup-label" for="import-data">↑ Importer une sauvegarde</label>
         <input id="import-data" type="file" accept=".json,application/json" hidden>
       </div>
+      <div class="backup-actions"><label class="secondary import-backup-label" for="import-letterboxd">Importer les ajouts Letterboxd de décembre 2026</label><input id="import-letterboxd" type="file" accept=".csv,text/csv" hidden></div><p class="note">Sélectionne le fichier watchlist.csv exporté depuis Letterboxd. Seules les entrées datées de décembre 2026 seront importées ; les doublons seront ignorés.</p>
       <p class="backup-note" id="backup-note" aria-live="polite"></p>
     </section>
 
@@ -526,7 +527,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js?v=133"></script>
+<script src="./app.js?v=134"></script>
 <script src="./ui.js?v=4"></script>
 </body>
 </html>
