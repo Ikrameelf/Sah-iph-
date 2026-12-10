@@ -1147,7 +1147,7 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
    flous d'arrière-plan, barres sticky et grands dégradés repeints à chaque frame. */
 @media (max-width: 960px), (hover: none) {
   html { scroll-behavior: auto; }
-  html, body { overflow-x: clip; }
+  body { overflow-x: clip; }
   body {
     background: var(--bg);
     background-attachment: scroll;
