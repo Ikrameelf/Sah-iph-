@@ -1,4 +1,4 @@
-const CACHE="serie-au-hasard-v233";
+const CACHE="serie-au-hasard-v234";
 const FILES=["./","./index.html","./styles.css?v=211","./app.js?v=131","./ui.js?v=4","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
