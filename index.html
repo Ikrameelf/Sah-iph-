@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-<link rel="stylesheet" href="./styles.css?v=213">
+<link rel="stylesheet" href="./styles.css?v=214">
 <title>Série au hasard — ton soir, ton choix</title>
 </head>
 <body>
@@ -368,6 +368,7 @@
     <span class="footer-heart" aria-hidden="true">♥</span>
     <span>Propulsé par TMDB</span>
     <small>This product uses the TMDB API but is not endorsed or certified by TMDB.</small>
+    <small class="build-line">Version <b id="app-build">—</b> · <button type="button" class="link-btn" id="diag-open">Diagnostic</button></small>
   </footer>
 </div>
 
@@ -529,7 +530,7 @@
 <script>
 /* Filet de sécurité : évite l'écran blanc si un ancien service worker ou un fichier cassé bloque le démarrage. */
 (function(){
-  var BUILD="2026-12-10-4";
+  var BUILD="2026-12-10-5";
   try{
     if(localStorage.getItem("sah-build")!==BUILD){
       localStorage.setItem("sah-build",BUILD);
@@ -539,6 +540,32 @@
       }
     }
   }catch(e){}
+  /* Met à jour le service worker sans dépendre du cache HTTP de GitHub Pages,
+     puis recharge une seule fois quand la nouvelle version prend le contrôle. */
+  if("serviceWorker" in navigator){
+    try{
+      var registerSW=navigator.serviceWorker.register.bind(navigator.serviceWorker);
+      navigator.serviceWorker.register=function(url,options){
+        var target=String(url||"./sw.js");
+        if(!/[?&]/.test(target))target+="?v="+encodeURIComponent(BUILD);
+        var opts=options||{};
+        if(!opts.updateViaCache)opts.updateViaCache="none";
+        return registerSW(target,opts);
+      };
+    }catch(e){}
+    if(navigator.onLine){
+      try{
+        navigator.serviceWorker.register("./sw.js?v="+encodeURIComponent(BUILD),{updateViaCache:"none"}).catch(function(){});
+      }catch(e){}
+    }
+    navigator.serviceWorker.addEventListener("controllerchange",function(){
+      try{
+        if(sessionStorage.getItem("sah-sw-reload")===BUILD)return;
+        sessionStorage.setItem("sah-sw-reload",BUILD);
+      }catch(e){}
+      location.reload();
+    });
+  }
   var shown=false;
   function repair(){
     if(shown||window.__sahBooted)return;
@@ -578,7 +605,8 @@
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js?v=138"></script>
+<script src="./app.js?v=139"></script>
 <script src="./ui.js?v=5"></script>
+<script src="./diag.js?v=2"></script>
 </body>
 </html>

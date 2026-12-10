@@ -1,5 +1,5 @@
-const CACHE="serie-au-hasard-v243";
-const FILES=["./","./index.html","./styles.css?v=213","./app.js?v=138","./ui.js?v=5","./manifest.webmanifest","./icon.svg"];
+const CACHE="serie-au-hasard-v245";
+const FILES=["./","./index.html","./styles.css?v=214","./app.js?v=139","./ui.js?v=5","./diag.js?v=2","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",e=>{
   e.waitUntil(
     caches.open(CACHE).then(c=>Promise.all(
@@ -12,6 +12,8 @@ self.addEventListener("activate",e=>{
     caches.keys()
       .then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
       .then(()=>self.clients.claim())
+      .then(()=>self.clients.matchAll({type:"window"}))
+      .then(clients=>Promise.all(clients.map(c=>c.navigate(c.url).catch(()=>{}))))
   );
 });
 self.addEventListener("fetch",e=>{

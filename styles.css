@@ -837,6 +837,9 @@ footer {
   text-align: center;
 }
 footer small { width: 100%; text-transform: none; letter-spacing: 0; font-size: 9px; opacity: .75; }
+footer .build-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; opacity: .9; }
+footer .build-line b { font-weight: 850; }
+footer .build-line .link-btn { font-size: 9px; padding: 0; min-height: 0; }
 .footer-heart { color: var(--rose); }
 
 /* ---------- 17. Responsive ---------- */
@@ -1140,22 +1143,32 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
 #notebook-section .note-current-color{display:inline-flex;align-items:center;min-height:25px;padding:2px 7px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:10px;font-weight:800;letter-spacing:0;text-transform:none}
 
 /* ---------- iOS : alléger le défilement ---------- */
-/* Safari iOS peut fermer la page pendant le scroll quand un flou d'arrière-plan
-   est appliqué à un élément sticky/fixed (barre du haut, barre d'onglets, modales). */
+/* Safari iOS peut fermer l'onglet pendant le scroll à cause du coût GPU :
+   flous d'arrière-plan, barres sticky et grands dégradés repeints à chaque frame. */
 @media (max-width: 960px), (hover: none) {
-  .topbar,
-  .tabbar,
-  .main-nav {
+  html { scroll-behavior: auto; }
+  html, body { overflow-x: clip; }
+  body {
+    background: var(--bg);
+    background-attachment: scroll;
+  }
+  *, *::before, *::after {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
+  .topbar, .library-tabs {
+    position: static;
+    top: auto;
+  }
   .topbar { background: var(--bg); }
-  .tabbar { background: var(--surface); }
+  .tabbar {
+    background: var(--surface);
+    box-shadow: none;
+  }
   .main-nav { background: var(--surface); }
   dialog.modal::backdrop,
   .adventure-dialog::backdrop,
   body.library-detail-open::before {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
+    background: rgba(43, 22, 32, .62);
   }
 }
