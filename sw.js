@@ -1,5 +1,5 @@
-const CACHE="serie-au-hasard-v236";
-const FILES=["./","./index.html","./styles.css?v=211","./app.js?v=132","./ui.js?v=4","./manifest.webmanifest","./icon.svg"];
+const CACHE="serie-au-hasard-v237";
+const FILES=["./","./index.html","./styles.css?v=211","./app.js?v=133","./ui.js?v=4","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;const u=new URL(e.request.url);if(u.origin!==self.location.origin)return;if(e.request.mode==="navigate"){e.respondWith(fetch(e.request).then(r=>{if(r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put("./index.html",cp));}return r;}).catch(()=>caches.match("./index.html")));return;}e.respondWith((async()=>{const cached=await caches.match(e.request,{ignoreSearch:true});if(cached)return cached;try{const r=await fetch(e.request);if(r.ok){const cp=r.clone();caches.open(CACHE).then(x=>x.put(e.request,cp));}return r;}catch(error){return new Response("Ressource indisponible hors ligne.",{status:503,statusText:"Service Unavailable",headers:{"Content-Type":"text/plain; charset=utf-8"}});}})());});
