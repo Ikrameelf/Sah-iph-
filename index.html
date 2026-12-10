@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-<link rel="stylesheet" href="./styles.css?v=211">
+<link rel="stylesheet" href="./styles.css?v=212">
 <title>Série au hasard — ton soir, ton choix</title>
 </head>
 <body>
@@ -526,8 +526,59 @@
 
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+/* Filet de sécurité : évite l'écran blanc si un ancien service worker ou un fichier cassé bloque le démarrage. */
+(function(){
+  var BUILD="2026-12-10-2";
+  try{
+    if(localStorage.getItem("sah-build")!==BUILD){
+      localStorage.setItem("sah-build",BUILD);
+      if(navigator.onLine){
+        if("caches" in window){caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k);});}).catch(function(){});}
+        if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(regs){regs.forEach(function(r){r.update();});}).catch(function(){});}
+      }
+    }
+  }catch(e){}
+  var shown=false;
+  function repair(){
+    if(shown||window.__sahBooted)return;
+    shown=true;
+    var box=document.createElement("div");
+    box.id="sah-boot-error";
+    box.setAttribute("role","alert");
+    box.innerHTML='<h1 style="margin:0;font-size:22px">L\u2019application n\u2019a pas pu d\u00e9marrer</h1><p style="margin:0;max-width:34em;line-height:1.5">Un fichier ou une sauvegarde bloque le chargement. Ta biblioth\u00e8que et ton carnet restent enregistr\u00e9s sur cet appareil.</p><button type="button" id="sah-repair">R\u00e9parer et recharger</button>';
+    box.style.cssText="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:24px;text-align:center;background:#fff6f9;color:#2b1620;font-family:system-ui,-apple-system,sans-serif";
+    var btn=box.querySelector("#sah-repair");
+    btn.style.cssText="padding:13px 22px;border-radius:999px;border:0;background:#c2406f;color:#fff;font-weight:700;font-size:15px;cursor:pointer";
+    btn.addEventListener("click",async function(){
+      btn.disabled=true;btn.textContent="R\u00e9paration\u2026";
+      try{
+        if(navigator.serviceWorker){var regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(function(r){return r.unregister();}));}
+        if("caches" in window){var keys=await caches.keys();await Promise.all(keys.map(function(k){return caches.delete(k);}));}
+      }catch(e){}
+      location.reload();
+    });
+    document.body.appendChild(box);
+  }
+  window.__sahRepair=repair;
+  window.addEventListener("error",function(event){
+    if(window.__sahBooted)return;
+    if(event&&event.target&&event.target.tagName){
+      if(event.target.tagName==="SCRIPT")repair();
+      return;
+    }
+    repair();
+  },true);
+  window.addEventListener("unhandledrejection",function(){
+    if(!window.__sahBooted)setTimeout(repair,1500);
+  });
+  window.addEventListener("load",function(){
+    setTimeout(function(){if(!window.__sahBooted)repair();},10000);
+  });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js?v=136"></script>
-<script src="./ui.js?v=4"></script>
+<script src="./app.js?v=137"></script>
+<script src="./ui.js?v=5"></script>
 </body>
 </html>
