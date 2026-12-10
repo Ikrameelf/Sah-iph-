@@ -429,7 +429,7 @@
         <label class="secondary import-backup-label" for="import-data">↑ Importer une sauvegarde</label>
         <input id="import-data" type="file" accept=".json,application/json" hidden>
       </div>
-      <div class="backup-actions"><label class="secondary import-backup-label" for="import-letterboxd">Importer les ajouts Letterboxd de décembre 2026</label><input id="import-letterboxd" type="file" accept=".csv,text/csv" hidden></div><p class="note">Sélectionne le fichier watchlist.csv exporté depuis Letterboxd. Seules les entrées datées de décembre 2026 seront importées ; les doublons seront ignorés.</p>
+      <div class="settings-inline-fields"><div><label for="letterboxd-date-from">Du</label><input id="letterboxd-date-from" type="date" value="2026-12-01"></div><div><label for="letterboxd-date-to">Au</label><input id="letterboxd-date-to" type="date" value="2026-12-31"></div></div><div class="backup-actions"><label class="secondary import-backup-label" for="import-letterboxd">Choisir le fichier watchlist.csv</label><input id="import-letterboxd" type="file" accept=".csv,text/csv" hidden></div><p class="note">Choisis les dates d’ajout à importer. Les doublons seront ignorés et les autres entrées de ta watchlist ne seront pas modifiées.</p>
       <p class="backup-note" id="backup-note" aria-live="polite"></p>
     </section>
 
@@ -527,7 +527,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js?v=134"></script>
+<script src="./app.js?v=135"></script>
 <script src="./ui.js?v=4"></script>
 </body>
 </html>
