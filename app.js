@@ -49,47 +49,13 @@ async function refreshRecommendations(showMessage=true){const viewings=latestAct
 
 function cleanNoteHtml(value){const doc=new DOMParser().parseFromString(String(value||""),"text/html");const allowed=new Set(["DIV","P","BR","SPAN","B","STRONG","I","EM","U"]);const walk=node=>{[...node.childNodes].forEach(child=>{if(child.nodeType===1){if(child.tagName==="FONT"){const span=doc.createElement("span");const color=child.getAttribute("color")||child.style.color;if(color&&(color.startsWith("#")||color.toLowerCase().startsWith("rgb")))span.style.color=color;span.innerHTML=child.innerHTML;child.replaceWith(span);walk(span);return;}if(!allowed.has(child.tagName)){child.replaceWith(...child.childNodes);return;}[...child.attributes].forEach(attr=>{if(attr.name!=="style")child.removeAttribute(attr.name);});if(child.hasAttribute("style")){const color=child.style.color,bg=child.style.backgroundColor,align=child.style.textAlign;child.removeAttribute("style");if(/^#[0-9a-f]{3,8}$/i.test(color)||/^rgb\(/i.test(color))child.style.color=color;if(/^#[0-9a-f]{3,8}$/i.test(bg)||/^rgb\(/i.test(bg))child.style.backgroundColor=bg;if(["left","right","center","justify"].includes(align))child.style.textAlign=align;}walk(child);}else if(child.nodeType!==3)child.remove();});};walk(doc.body);return doc.body.innerHTML;}
 let notebookEditingId=null,notebookSaveTimer=null;
-const notebookStillLoading=new Set();
-function scheduleNotebookSave(){clearTimeout(notebookSaveTimer);notebookSaveTimer=setTimeout(()=>{notebookSaveTimer=null;save();},900);}
-function flushNotebookSave(){if(notebookSaveTimer){clearTimeout(notebookSaveTimer);notebookSaveTimer=null;save();}}
-function notebookEpisodeInfo(cell){
- const raw=String(cell.text||String(cell.html||"").replace(/<[^>]*>/g," ")).replace(/\\s+/g," ").trim();
- const patterns=[
-  {re:/(?:^|[\\s:|–—-])S(?:aison\\s*)?0*(\\d{1,2})\\s*[- ]?E(?:pisode\\s*)?0*(\\d{1,3})(?=$|[\\s:|.,;–—-])/i,season:1,episode:2},
-  {re:/(?:^|[\\s:|–—-])0*(\\d{1,2})\\s*[x×]\\s*0*(\\d{1,3})(?=$|[\\s:|.,;–—-])/i,season:1,episode:2},
-  {re:/(?:^|[\\s:|–—-])saison\\s+0*(\\d{1,2})\\s*[,·-]?\\s*épisode\\s+0*(\\d{1,3})(?=$|[\\s:|.,;–—-])/i,season:1,episode:2},
-  {re:/(?:^|[\\s:|–—-])épisode\\s+0*(\\d{1,3})\\s*(?:de\\s*)?saison\\s+0*(\\d{1,2})(?=$|[\\s:|.,;–—-])/i,season:2,episode:1}
- ];
- let found=null;
- for(const p of patterns){const m=p.re.exec(raw);if(m){found={match:m,season:Number(m[p.season]),episode:Number(m[p.episode])};break;}}
- if(!found||!found.season||!found.episode)return null;
- const title=raw.slice(0,found.match.index+((found.match[0].length&&/^\\s/.test(found.match[0]))?1:0)).replace(/[\\s:|–—-]+$/,"").trim();
- if(!title)return null;
- const norm=v=>String(v||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("fr").replace(/&/g," et ").replace(/[^a-z0-9]+/g," ").trim();
- const normalizedTitle=norm(title);
- const candidates=state.items.filter(x=>x.type==="tv"&&x.tmdbId).map(item=>({item,name:norm(item.name)})).filter(x=>x.name&&(normalizedTitle===x.name||normalizedTitle.startsWith(x.name+" "))).sort((a,b)=>b.name.length-a.name.length);
- const match=candidates[0];
- return match?{item:match.item,season:found.season,episode:found.episode,key:String(match.item.tmdbId)+":"+found.season+":"+found.episode}:null;
-}
-async function loadNotebookEpisodeStill(cell,info){
- if(notebookEditingId||!info||cell.episodeStillKey===info.key&&(cell.episodeStillChecked||cell.episodeStill))return;
- if(!state.token||notebookStillLoading.has(info.key))return;
- notebookStillLoading.add(info.key);
- try{
-  const ep=await tmdb("/tv/"+encodeURIComponent(info.item.tmdbId)+"/season/"+info.season+"/episode/"+info.episode+"?language="+(state.language||"fr-FR"));
-  cell.episodeStillKey=info.key;cell.episodeStillChecked=true;
-  if(ep.still_path)cell.episodeStill=ep.still_path;
-  save();if(!notebookEditingId)renderNotebook();
- }catch(e){cell.episodeStillKey="";cell.episodeStillChecked=false;}
- finally{notebookStillLoading.delete(info.key);}
-}
 function renderNotebook(){
 const grid=$("notebook-grid"),empty=$("notebook-empty"),format=$("notebook-format");if(!grid)return;const sortControl=$("notebook-sort");if(sortControl)sortControl.value=state.noteSort||"added";
 const rawCells=Array.isArray(state.noteCells)?state.noteCells:[];const noteSort=state.noteSort||"added";const cells=rawCells.map((cell,index)=>({...cell,_noteIndex:index})).sort((x,y)=>noteSort==="az"?String(x.text||x.html||"").replace(/<[^>]*>/g," ").trim().localeCompare(String(y.text||y.html||"").replace(/<[^>]*>/g," ").trim(),"fr",{sensitivity:"base"}):(Number(x.addedAt)||0)-(Number(y.addedAt)||0)||x._noteIndex-y._noteIndex);
 if(empty)empty.classList.toggle("hidden",cells.length>0);
 if(format)format.classList.add("hidden");
 const localFormat='<div class="notebook-format notebook-cell-format" aria-label="Mise en forme"><span>Texte :</span><span class="note-current-color" data-note-color-current aria-live="polite">#38232d</span><button type="button" class="note-text-swatch" data-note-command="foreColor" data-note-value="#38232d" title="Texte prune" style="--swatch:#38232d">A</button><button type="button" class="note-text-swatch" data-note-command="foreColor" data-note-value="#a33f68" title="Texte rose" style="--swatch:#a33f68">A</button><button type="button" class="note-text-swatch" data-note-command="foreColor" data-note-value="#315f8a" title="Texte bleu" style="--swatch:#315f8a">A</button><button type="button" class="note-text-swatch" data-note-command="foreColor" data-note-value="#39734b" title="Texte vert" style="--swatch:#39734b">A</button><button type="button" class="note-text-swatch" data-note-command="foreColor" data-note-value="#a36a18" title="Texte doré" style="--swatch:#a36a18">A</button><button type="button" data-note-command="foreColor" data-note-value="#30252a" title="Texte par défaut">↺</button><span class="format-divider"></span><span>Surligner :</span><button type="button" data-note-command="hiliteColor" data-note-value="#fff176" title="Surligner en jaune" style="--swatch:#fff176">A</button><button type="button" data-note-command="hiliteColor" data-note-value="#a5d6a7" title="Surligner en vert" style="--swatch:#a5d6a7">A</button><button type="button" data-note-command="hiliteColor" data-note-value="#90caf9" title="Surligner en bleu" style="--swatch:#90caf9">A</button><button type="button" data-note-command="hiliteColor" data-note-value="#f48fb1" title="Surligner en rose" style="--swatch:#f48fb1">A</button><button type="button" data-note-command="hiliteColor" data-note-value="transparent" title="Retirer le surlignage">×</button><span class="format-divider"></span><button type="button" data-note-command="justifyFull" title="Justifier le texte">☰</button><button type="button" data-note-command="bold" title="Gras"><b>G</b></button><button type="button" data-note-command="underline" title="Souligner"><u>S</u></button></div>';
-grid.innerHTML=cells.map((cell,i)=>{const editing=String(cell.id)===String(notebookEditingId),content=cell.html?cleanNoteHtml(cell.html):esc(cell.text||""),info=notebookEditingId?null:notebookEpisodeInfo(cell),still=info&&cell.episodeStillKey===info.key?cell.episodeStill:"";const image=still?'<div class="notebook-episode-art"><img src="'+esc(img(still,"w780"))+'" alt="Image de l’épisode de '+esc(info.item.name)+'" loading="lazy"></div>':"";return '<article class="notebook-cell '+(editing?"is-editing":"is-saved")+'" data-note-id="'+esc(cell.id)+'"><div class="notebook-cell-head"><span>CASE '+(i+1)+'</span><div>'+(editing?'<button type="button" data-note-finish aria-label="Terminer la modification">✓</button>':'<button type="button" data-note-edit aria-label="Modifier cette case">✎</button>')+'<button type="button" data-note-up aria-label="Monter">↑</button><button type="button" data-note-down aria-label="Descendre">↓</button><button type="button" data-note-delete aria-label="Supprimer">×</button></div></div>'+image+(editing?localFormat+'<div class="notebook-editor" contenteditable="true" role="textbox" aria-multiline="true" data-note-text data-placeholder="Écris ici…" style="text-align:'+(cell.align==="justify"?"justify":"left")+'">'+content+'</div>':'<div class="notebook-display" data-note-display style="text-align:'+(cell.align==="justify"?"justify":"left")+'">'+(content||'<span class="notebook-placeholder">Case vide · appuie sur Modifier</span>')+'</div>')+'</article>';}).join("");
+grid.innerHTML=cells.map((cell,i)=>{const editing=String(cell.id)===String(notebookEditingId),content=cell.html?cleanNoteHtml(cell.html):esc(cell.text||"");return '<article class="notebook-cell '+(editing?"is-editing":"is-saved")+'" data-note-id="'+esc(cell.id)+'"><div class="notebook-cell-head"><span>CASE '+(i+1)+'</span><div>'+(editing?'<button type="button" data-note-finish aria-label="Terminer la modification">✓</button>':'<button type="button" data-note-edit aria-label="Modifier cette case">✎</button>')+'<button type="button" data-note-up aria-label="Monter">↑</button><button type="button" data-note-down aria-label="Descendre">↓</button><button type="button" data-note-delete aria-label="Supprimer">×</button></div></div>'+(editing?localFormat+'<div class="notebook-editor" contenteditable="true" role="textbox" aria-multiline="true" data-note-text data-placeholder="Écris ici…" style="text-align:'+(cell.align==="justify"?"justify":"left")+'">'+content+'</div>':'<div class="notebook-display" data-note-display style="text-align:'+(cell.align==="justify"?"justify":"left")+'">'+(content||'<span class="notebook-placeholder">Case vide · appuie sur Modifier</span>')+'</div>')+'</article>';}).join("");
 // Ne pas forcer le focus sur contenteditable : évite le clavier et le scroll forcés sur iOS.
 }
 
