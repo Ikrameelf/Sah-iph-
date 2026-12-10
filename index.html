@@ -528,84 +528,32 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-/* Filet de sécurité : évite l'écran blanc si un ancien service worker ou un fichier cassé bloque le démarrage. */
+/* Enregistrement unique du service worker avec une URL stable.
+   Le numéro de version est dans le contenu de sw.js, jamais dans son URL. */
 (function(){
-  var BUILD="2026-12-10-6";
-  try{
-    if(localStorage.getItem("sah-build")!==BUILD){
-      localStorage.setItem("sah-build",BUILD);
-      if(navigator.onLine){
-        if("caches" in window){caches.keys().then(function(keys){keys.forEach(function(k){caches.delete(k);});}).catch(function(){});}
-        if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(regs){regs.forEach(function(r){r.update();});}).catch(function(){});}
-      }
-    }
-  }catch(e){}
-  /* Met à jour le service worker sans dépendre du cache HTTP de GitHub Pages,
-     puis recharge une seule fois quand la nouvelle version prend le contrôle. */
-  if("serviceWorker" in navigator){
+  var BUILD="2026-12-10-7";
+  try{localStorage.setItem("sah-build",BUILD);}catch(e){}
+  if(!("serviceWorker" in navigator)||!navigator.onLine)return;
+  var target=new URL("./sw.js",location.href).href;
+  var scope=new URL("./",location.href).href;
+  navigator.serviceWorker.getRegistrations().then(function(regs){
+    return Promise.all(regs.filter(function(r){return r.scope===scope;}).map(function(r){
+      var worker=r.installing||r.waiting||r.active;
+      return worker&&worker.scriptURL!==target?r.unregister():true;
+    }));
+  }).then(function(){
+    return navigator.serviceWorker.register(target,{updateViaCache:"none"});
+  }).catch(function(e){console.warn("Mise à jour hors cache différée",e);});
+  navigator.serviceWorker.addEventListener("controllerchange",function(){
     try{
-      var registerSW=navigator.serviceWorker.register.bind(navigator.serviceWorker);
-      navigator.serviceWorker.register=function(url,options){
-        var target=String(url||"./sw.js");
-        if(!/[?&]/.test(target))target+="?v="+encodeURIComponent(BUILD);
-        var opts=options||{};
-        if(!opts.updateViaCache)opts.updateViaCache="none";
-        return registerSW(target,opts);
-      };
+      if(sessionStorage.getItem("sah-sw-reload")===BUILD)return;
+      sessionStorage.setItem("sah-sw-reload",BUILD);
     }catch(e){}
-    if(navigator.onLine){
-      try{
-        navigator.serviceWorker.register("./sw.js?v="+encodeURIComponent(BUILD),{updateViaCache:"none"}).catch(function(){});
-      }catch(e){}
-    }
-    navigator.serviceWorker.addEventListener("controllerchange",function(){
-      try{
-        if(sessionStorage.getItem("sah-sw-reload")===BUILD)return;
-        sessionStorage.setItem("sah-sw-reload",BUILD);
-      }catch(e){}
-      location.reload();
-    });
-  }
-  var shown=false;
-  function repair(){
-    if(shown||window.__sahBooted)return;
-    shown=true;
-    var box=document.createElement("div");
-    box.id="sah-boot-error";
-    box.setAttribute("role","alert");
-    box.innerHTML='<h1 style="margin:0;font-size:22px">L\u2019application n\u2019a pas pu d\u00e9marrer</h1><p style="margin:0;max-width:34em;line-height:1.5">Un fichier ou une sauvegarde bloque le chargement. Ta biblioth\u00e8que et ton carnet restent enregistr\u00e9s sur cet appareil.</p><button type="button" id="sah-repair">R\u00e9parer et recharger</button>';
-    box.style.cssText="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:24px;text-align:center;background:#fff6f9;color:#2b1620;font-family:system-ui,-apple-system,sans-serif";
-    var btn=box.querySelector("#sah-repair");
-    btn.style.cssText="padding:13px 22px;border-radius:999px;border:0;background:#c2406f;color:#fff;font-weight:700;font-size:15px;cursor:pointer";
-    btn.addEventListener("click",async function(){
-      btn.disabled=true;btn.textContent="R\u00e9paration\u2026";
-      try{
-        if(navigator.serviceWorker){var regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(function(r){return r.unregister();}));}
-        if("caches" in window){var keys=await caches.keys();await Promise.all(keys.map(function(k){return caches.delete(k);}));}
-      }catch(e){}
-      location.reload();
-    });
-    document.body.appendChild(box);
-  }
-  window.__sahRepair=repair;
-  window.addEventListener("error",function(event){
-    if(window.__sahBooted)return;
-    if(event&&event.target&&event.target.tagName){
-      if(event.target.tagName==="SCRIPT")repair();
-      return;
-    }
-    repair();
-  },true);
-  window.addEventListener("unhandledrejection",function(){
-    if(!window.__sahBooted)setTimeout(repair,1500);
+    location.reload();
   });
-  window.addEventListener("load",function(){
-    setTimeout(function(){if(!window.__sahBooted)repair();},10000);
-  });
-})();
-</script>
+})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js?v=139"></script>
+<script src="./app.js?v=140"></script>
 <script src="./ui.js?v=5"></script>
 <script src="./diag.js?v=2"></script>
 </body>
