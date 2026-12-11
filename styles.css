@@ -1177,3 +1177,7 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
 .adventure-dialog{-webkit-overflow-scrolling:touch}
 .adventure-dialog .treasure-stop.is-current{animation:none}
 .adventure-dialog .treasure-stop,.adventure-dialog .treasure-builder,.adventure-dialog .treasure-map-area,.adventure-dialog .treasure-map-settings,.adventure-dialog .treasure-gallery{box-shadow:0 2px 8px rgba(70,48,35,.07)}
+
+/* Édition du synopsis de chaque épisode dans le guide de bibliothèque */
+.guide-episode-editor{margin-top:14px}
+.guide-episode-editor>summary{cursor:pointer;color:var(--rose-strong);font-size:11px;font-weight:800;letter-spacing:.04em;padding:8px 0}
