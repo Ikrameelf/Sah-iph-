@@ -1203,3 +1203,6 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
 .treasure-map-tab.active{background:#79564b;color:#fff8ed}
 .treasure-map-tab-wrap .treasure-gallery-delete{align-self:stretch;border:0;border-left:1px solid #e2d0bd;border-radius:0;padding:0 10px;background:transparent;color:#956c5c}
 @media(max-width:600px){.treasure-map-tabs{gap:6px}.treasure-map-tab{padding:9px 12px;font-size:12px}}
+
+.treasure-detail-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.treasure-detail-actions [data-treasure-remove]{border-color:#d9b8ad;color:#89594e}
