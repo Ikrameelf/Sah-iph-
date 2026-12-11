@@ -1181,3 +1181,12 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
 /* Édition du synopsis de chaque épisode dans le guide de bibliothèque */
 .guide-episode-editor{margin-top:14px}
 .guide-episode-editor>summary{cursor:pointer;color:var(--rose-strong);font-size:11px;font-weight:800;letter-spacing:.04em;padding:8px 0}
+
+/* Suivi d'avancement des tâches de la carte au trésor */
+.treasure-mini-progress,.treasure-progress-track{display:block;width:100%;height:6px;overflow:hidden;border-radius:999px;background:rgba(120,90,90,.16)}
+.treasure-mini-progress{margin-top:7px;max-width:180px}
+.treasure-mini-progress i,.treasure-progress-track i{display:block;height:100%;border-radius:inherit;background:var(--rose-strong,#b66b79);transition:width .15s ease}
+.treasure-watch-progress{display:grid;gap:10px;margin:14px 0;padding:13px;border:1px solid rgba(120,90,90,.18);border-radius:14px;background:rgba(255,255,255,.42)}
+.treasure-progress-label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px}
+.treasure-progress-label span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.treasure-watch-progress input[type=range]{width:100%;accent-color:var(--rose-strong,#b66b79);touch-action:pan-y}
