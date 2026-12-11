@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-<link rel="stylesheet" href="./styles.css?v=219">
+<link rel="stylesheet" href="./styles.css?v=220">
 <title>Série au hasard — ton soir, ton choix</title>
 </head>
 <body>
@@ -90,6 +90,8 @@
         <a class="trailer-link hidden" id="trailer-link" href="#" target="_blank" rel="noopener">▶ Bande-annonce</a>
         <h2 id="card-title"></h2>
         <p class="overview" id="card-overview"></p>
+        <button type="button" class="edit-pencil" id="series-synopsis-edit" aria-label="Modifier le synopsis de la série" title="Modifier le synopsis">✎</button>
+        <button type="button" class="edit-pencil hidden" id="movie-synopsis-edit" aria-label="Modifier le synopsis du film" title="Modifier le synopsis">✎</button>
 
         <section class="card-group-assignment hidden" id="card-group-assignment">
           <div>
@@ -143,6 +145,7 @@
             <h3 id="episode-title"></h3>
             <p class="episode-meta" id="episode-meta"></p>
             <p class="episode-overview" id="episode-overview"></p>
+            <button type="button" class="edit-pencil" id="episode-synopsis-edit" aria-label="Modifier le synopsis de l’épisode" title="Modifier le synopsis de l’épisode">✎</button>
             <details class="synopsis-option hidden" id="episode-synopsis-editor">
               <summary>＋ Ajouter un synopsis</summary>
               <div class="synopsis-editor">
@@ -531,7 +534,7 @@
 /* Enregistrement unique du service worker avec une URL stable.
    Le numéro de version est dans le contenu de sw.js, jamais dans son URL. */
 (function(){
-  var BUILD="2026-12-11-10";
+  var BUILD="2026-12-11-11";
   try{localStorage.setItem("sah-build",BUILD);}catch(e){}
   if(!("serviceWorker" in navigator)||!navigator.onLine)return;
   var target=new URL("./sw.js",location.href).href;
@@ -553,7 +556,7 @@
   });
 })();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js?v=150"></script>
+<script src="./app.js?v=151"></script>
 <script src="./ui.js?v=5"></script>
 <script src="./diag.js?v=2"></script>
 </body>
