@@ -1,4 +1,4 @@
-const CACHE="serie-au-hasard-v261";
+const CACHE="serie-au-hasard-v262";
 const FILES=["./","./index.html","./styles.css?v=219","./app.js?v=147","./ui.js?v=5","./diag.js?v=2","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",e=>{
   e.waitUntil(
