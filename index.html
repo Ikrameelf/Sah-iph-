@@ -89,16 +89,10 @@
         <a class="serializd-link hidden" id="serializd-link" href="https://www.serializd.com/" target="_blank" rel="noopener">Ouvrir sur Serializd ↗</a>
         <a class="trailer-link hidden" id="trailer-link" href="#" target="_blank" rel="noopener">▶ Bande-annonce</a>
         <h2 id="card-title"></h2>
-        <p class="overview" id="card-overview"></p>
-        <button type="button" class="edit-pencil" id="series-synopsis-edit" aria-label="Modifier le synopsis de la série" title="Modifier le synopsis">✎</button>
-        <button type="button" class="edit-pencil hidden" id="movie-synopsis-edit" aria-label="Modifier le synopsis du film" title="Modifier le synopsis">✎</button>
+        <div class="synopsis-line"><p class="overview" id="card-overview"></p><button type="button" class="edit-pencil" id="series-synopsis-edit" aria-label="Modifier le synopsis de la série" title="Modifier le synopsis">✎</button><button type="button" class="edit-pencil hidden" id="movie-synopsis-edit" aria-label="Modifier le synopsis du film" title="Modifier le synopsis">✎</button></div>
 
         <section class="card-group-assignment hidden" id="card-group-assignment">
-          <div>
-            <p class="eyebrow">Organisation personnelle</p>
-            <strong>Ajouter cette série à un groupe</strong>
-            <small id="card-group-status">Répartition automatique</small>
-          </div>
+          <div class="card-group-label"><span>Groupe</span><small id="card-group-status">Automatique</small></div>
           <div class="card-group-controls">
             <select id="card-group-select" aria-label="Choisir le groupe de cette série">
               <option value="auto">Répartition automatique</option>
@@ -144,8 +138,7 @@
             <p class="eyebrow">Ton prochain épisode</p>
             <h3 id="episode-title"></h3>
             <p class="episode-meta" id="episode-meta"></p>
-            <p class="episode-overview" id="episode-overview"></p>
-            <button type="button" class="edit-pencil" id="episode-synopsis-edit" aria-label="Modifier le synopsis de l’épisode" title="Modifier le synopsis de l’épisode">✎</button>
+            <div class="synopsis-line episode-synopsis-line"><p class="episode-overview" id="episode-overview"></p><button type="button" class="edit-pencil" id="episode-synopsis-edit" aria-label="Modifier le synopsis de l’épisode" title="Modifier le synopsis de l’épisode">✎</button></div>
             <details class="synopsis-option hidden" id="episode-synopsis-editor">
               <summary>＋ Ajouter un synopsis</summary>
               <div class="synopsis-editor">
