@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-<link rel="stylesheet" href="./styles.css?v=217">
+<link rel="stylesheet" href="./styles.css?v=218">
 <title>Série au hasard — ton soir, ton choix</title>
 </head>
 <body>
@@ -362,7 +362,7 @@
     </section>
   </main>
 
-<dialog id="adventure-map" class="adventure-dialog"><div class="adventure-shell"><header class="adventure-header"><div><p class="eyebrow">Série au hasard · quête personnelle</p><h2 id="treasure-map-title">La carte au trésor</h2><p id="treasure-map-subtitle">Prépare ton expédition.</p></div><button type="button" class="close" id="adventure-close">×</button></header><section class="treasure-builder"><div class="treasure-builder-intro">⚓ <div><strong>Préparer une expédition</strong><small>Choisis ton équipage dans ta bibliothèque.</small></div></div><div class="treasure-builder-fields"><label>Nom de l’aventure<input id="treasure-name" maxlength="70" value="Mon aventure pirate"></label><label>Nombre d’étapes<input id="treasure-step-count" type="number" min="1" max="50" value="7"></label><label>Parcours<select id="treasure-mode"><option value="mix">Films + séries</option><option value="tv">Séries uniquement</option><option value="movie">Films uniquement</option></select></label><label>Origine des titres<select id="treasure-source"><option value="both">Groupes + non entamés</option><option value="groups">Groupes uniquement</option><option value="not-started">Non entamés uniquement</option></select></label><label>Nom du trésor<input id="treasure-reward-title" maxlength="70" value="Bravo, exploratrice !"></label><label class="treasure-reward-field">Message du coffre<textarea id="treasure-reward-text" rows="2" maxlength="240">Tu as traversé toutes les îles. Le trésor est à toi !</textarea></label></div><button type="button" class="primary" id="adventure-create">Créer ma carte ✦</button><p id="treasure-create-status" class="treasure-create-status" role="status" aria-live="polite"></p></section><section class="treasure-map-area"><div class="treasure-map-compass">✥<small>N</small></div><div class="treasure-map-path" id="treasure-map-path"><div class="treasure-start">⛵ DÉPART</div><div class="treasure-chest">🔒 COFFRE FINAL</div></div><div class="treasure-step-detail" id="treasure-step-detail"><p>Crée une aventure pour découvrir ta carte.</p></div></section><section class="treasure-map-settings"><details><summary>Personnaliser le nom et la récompense</summary><div class="treasure-builder-fields"><label>Nom<input id="treasure-edit-name"></label><label>Récompense<input id="treasure-edit-reward-title"></label><label class="treasure-reward-field">Message<textarea id="treasure-edit-reward-text" rows="2"></textarea></label></div><button type="button" class="secondary" id="treasure-map-name-save">Enregistrer</button></details></section><section id="treasure-gallery" class="treasure-gallery"></section></div></dialog>
+<dialog id="adventure-map" class="adventure-dialog"><div class="adventure-shell"><header class="adventure-header"><div><p class="eyebrow">Série au hasard · quête personnelle</p><h2 id="treasure-map-title">La carte au trésor</h2><p id="treasure-map-subtitle">Prépare ton expédition.</p></div><button type="button" class="close" id="adventure-close">×</button></header><details class="treasure-builder-disclosure"><summary>＋ Créer une nouvelle carte</summary><section class="treasure-builder"><div class="treasure-builder-intro">⚓ <div><strong>Préparer une expédition</strong><small>Choisis ton équipage dans ta bibliothèque.</small></div></div><div class="treasure-builder-fields"><label>Nom de l’aventure<input id="treasure-name" maxlength="70" value="Mon aventure pirate"></label><label>Nombre d’étapes<input id="treasure-step-count" type="number" min="1" max="50" value="7"></label><label>Parcours<select id="treasure-mode"><option value="mix">Films + séries</option><option value="tv">Séries uniquement</option><option value="movie">Films uniquement</option></select></label><label>Origine des titres<select id="treasure-source"><option value="both">Groupes + non entamés</option><option value="groups">Groupes uniquement</option><option value="not-started">Non entamés uniquement</option></select></label><label>Nom du trésor<input id="treasure-reward-title" maxlength="70" value="Bravo, exploratrice !"></label><label class="treasure-reward-field">Message du coffre<textarea id="treasure-reward-text" rows="2" maxlength="240">Tu as traversé toutes les îles. Le trésor est à toi !</textarea></label></div><button type="button" class="primary" id="adventure-create">Créer ma carte ✦</button><p id="treasure-create-status" class="treasure-create-status" role="status" aria-live="polite"></p></section></details><section class="treasure-map-area"><div class="treasure-map-compass">✥<small>N</small></div><div class="treasure-map-path" id="treasure-map-path"><div class="treasure-start">⛵ DÉPART</div><div class="treasure-chest">🔒 COFFRE FINAL</div></div><div class="treasure-step-detail" id="treasure-step-detail"><p>Crée une aventure pour découvrir ta carte.</p></div></section><section class="treasure-map-settings"><details><summary>Personnaliser le nom et la récompense</summary><div class="treasure-builder-fields"><label>Nom<input id="treasure-edit-name"></label><label>Récompense<input id="treasure-edit-reward-title"></label><label class="treasure-reward-field">Message<textarea id="treasure-edit-reward-text" rows="2"></textarea></label></div><button type="button" class="secondary" id="treasure-map-name-save">Enregistrer</button></details></section><section id="treasure-gallery" class="treasure-gallery"></section></div></dialog>
   <footer>
     <span>Tes données restent sur ton appareil</span>
     <span class="footer-heart" aria-hidden="true">♥</span>
@@ -531,7 +531,7 @@
 /* Enregistrement unique du service worker avec une URL stable.
    Le numéro de version est dans le contenu de sw.js, jamais dans son URL. */
 (function(){
-  var BUILD="2026-12-11-5";
+  var BUILD="2026-12-11-6";
   try{localStorage.setItem("sah-build",BUILD);}catch(e){}
   if(!("serviceWorker" in navigator)||!navigator.onLine)return;
   var target=new URL("./sw.js",location.href).href;
@@ -553,7 +553,7 @@
   });
 })();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js?v=145"></script>
+<script src="./app.js?v=146"></script>
 <script src="./ui.js?v=5"></script>
 <script src="./diag.js?v=2"></script>
 </body>
