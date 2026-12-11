@@ -1206,3 +1206,11 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
 
 .treasure-detail-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .treasure-detail-actions [data-treasure-remove]{border-color:#d9b8ad;color:#89594e}
+
+/* Edition discrète des synopsis : les champs restent masqués jusqu'au clic sur le crayon. */
+.edit-pencil{display:inline-grid;place-items:center;width:34px;height:34px;margin:6px 0 10px;border:1px solid var(--line,#eadde0);border-radius:50%;background:rgba(255,255,255,.82);color:var(--ink,#382b30);font-size:19px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(45,25,32,.06)}
+.edit-pencil:hover,.edit-pencil:focus-visible{background:#fff0f4;border-color:#d89aa9;outline:2px solid transparent}
+.synopsis-option>summary{display:none}
+.synopsis-option[open]>.synopsis-editor{margin-top:8px}
+.overview,.episode-overview,.series-guide-synopsis,.treasure-synopsis p,.note-content,.notebook-cell,.library-description,.episode-description{text-align:justify;text-justify:inter-word}
+@media(max-width:600px){.edit-pencil{width:32px;height:32px;margin:4px 0 8px}}
