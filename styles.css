@@ -1214,3 +1214,18 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
 .synopsis-option[open]>.synopsis-editor{margin-top:8px}
 .overview,.episode-overview,.series-guide-synopsis,.treasure-synopsis p,.note-content,.notebook-cell,.library-description,.episode-description{text-align:justify;text-justify:inter-word}
 @media(max-width:600px){.edit-pencil{width:32px;height:32px;margin:4px 0 8px}}
+
+/* Fiche bibliothèque : commandes éditoriales discrètes, alignées au texte. */
+.synopsis-line{display:flex;align-items:flex-start;gap:7px;min-width:0}
+.synopsis-line .overview,.synopsis-line .episode-overview{flex:1;min-width:0;margin-top:0}
+.edit-pencil{flex:0 0 21px;display:inline-grid;place-items:center;width:21px;height:21px;min-width:21px;margin:1px 0 0;padding:0;border:0;border-radius:4px;background:transparent;color:var(--muted,#88777d);font-size:15px;line-height:1;cursor:pointer;box-shadow:none;opacity:.62}
+.edit-pencil:hover,.edit-pencil:focus-visible{background:transparent;color:var(--rose-strong,#a65b70);opacity:1;outline:1px solid var(--line,#eadde0)}
+.episode-synopsis-line{align-items:flex-start}
+.card-group-assignment{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:12px;padding:7px 0;border:0;border-top:1px solid var(--line,#eadde0);border-radius:0;background:transparent}
+.card-group-label{display:flex;flex-direction:column;gap:1px;min-width:58px}
+.card-group-label span{font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--muted,#88777d);text-transform:uppercase}
+.card-group-label small{font-size:10px;color:var(--muted,#88777d)}
+.card-group-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card-group-controls select{min-height:30px;padding:0 8px;border-radius:7px;font-size:11px}
+#card-group-save{min-height:30px;padding:5px 9px;font-size:10px;border-radius:7px}
+@media(max-width:600px){.edit-pencil{width:20px;height:20px;min-width:20px;font-size:14px}.card-group-assignment{gap:8px;margin-top:9px;padding:6px 0}}
