@@ -98,12 +98,12 @@ function createAdventure(){
   };
   if(!state.treasure||!Array.isArray(state.treasure.maps))state.treasure={activeMapId:null,maps:[]};
   state.treasure.maps.unshift(map);state.treasure.activeMapId=map.id;map.selectedStepId=map.steps[0]?.id||null;
-  save();renderAdventure();
+  save();
   if(status)status.textContent="Carte créée : "+chosen.length+" étape(s). Fais défiler pour découvrir ton parcours.";
   if(chosen.length<requested)toast("Carte créée avec "+chosen.length+" titre(s) disponibles sur "+requested+" demandé(s).");
   else toast("Ta carte au trésor est créée !");
-  if(dialog&&!dialog.open){try{dialog.showModal();}catch(e){dialog.setAttribute("open","");}}renderAdventure();
-  requestAnimationFrame(()=>{if(dialog&&mapArea){dialog.scrollTop=Math.max(0,mapArea.offsetTop-8);mapArea.setAttribute("data-ready","true");}});
+  if(dialog&&!dialog.open){try{dialog.showModal();}catch(e){dialog.setAttribute("open","");}}
+  requestAnimationFrame(()=>{renderAdventure();if(dialog&&mapArea){dialog.scrollTop=Math.max(0,mapArea.offsetTop-8);mapArea.setAttribute("data-ready","true");}});
  }catch(error){
   console.error("Création de la carte au trésor :",error);
   const message="La création a échoué : "+(error?.message||"erreur inattendue")+".";
