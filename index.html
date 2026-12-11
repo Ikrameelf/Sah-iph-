@@ -531,7 +531,7 @@
 /* Enregistrement unique du service worker avec une URL stable.
    Le numéro de version est dans le contenu de sw.js, jamais dans son URL. */
 (function(){
-  var BUILD="2026-12-11-2";
+  var BUILD="2026-12-11-3";
   try{localStorage.setItem("sah-build",BUILD);}catch(e){}
   if(!("serviceWorker" in navigator)||!navigator.onLine)return;
   var target=new URL("./sw.js",location.href).href;
