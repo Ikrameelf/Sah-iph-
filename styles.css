@@ -1229,3 +1229,9 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
 .card-group-controls select{min-height:30px;padding:0 8px;border-radius:7px;font-size:11px}
 #card-group-save{min-height:30px;padding:5px 9px;font-size:10px;border-radius:7px}
 @media(max-width:600px){.edit-pencil{width:20px;height:20px;min-width:20px;font-size:14px}.card-group-assignment{gap:8px;margin-top:9px;padding:6px 0}}
+
+/* Réorganisation des cartes au trésor par glisser-déposer. */
+.treasure-map-tab-wrap[draggable="true"]{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.treasure-map-tab-wrap[draggable="true"]:active{cursor:grabbing}
+.treasure-map-tab-wrap.is-dragging{opacity:.42;transform:scale(.97)}
+.treasure-map-tab-wrap[draggable="true"] .treasure-map-tab{cursor:grab}
