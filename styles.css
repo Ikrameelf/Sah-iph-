@@ -1272,3 +1272,74 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
 @keyframes sah-rule-in{to{transform:scaleX(1)}}
 @keyframes sah-welcome-out{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.sah-welcome{display:none;animation:none}.sah-welcome *{animation:none;opacity:1}}
+
+
+/* Navigation repensée — rose poudré, centrage et typographie éditoriale. */
+.topbar{
+  min-height:76px;display:grid;grid-template-columns:auto 1fr auto;
+  align-items:center;gap:clamp(10px,2vw,24px);
+}
+.topbar .brand{align-items:center;justify-self:start}
+.main-nav{justify-self:center;align-self:center;gap:3px;padding:5px}
+.main-nav a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:36px;
+  padding:8px 13px;font-family:var(--sans);font-size:10px;font-weight:650;
+  letter-spacing:.035em;text-transform:none;
+}
+.topbar-actions{justify-self:end;align-items:center;gap:8px}
+.topbar-btn,.settings-btn,.install-app{
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:14px;font-family:var(--sans);font-weight:600;
+}
+.topbar-btn{width:39px;height:39px;min-width:39px;padding:0}
+.install-app{min-height:39px;padding:0 12px;font-size:11px}
+.tabbar{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  align-items:stretch;justify-items:stretch;
+  padding:7px;gap:3px;border-radius:22px;
+  background:color-mix(in srgb,var(--surface) 97%,var(--rose-soft));
+  border-color:color-mix(in srgb,var(--line-strong) 72%,transparent);
+  box-shadow:0 10px 28px -20px rgba(107,29,61,.38);
+}
+.tabbar a,.tabbar button{
+  min-width:0;min-height:51px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;
+  padding:6px 2px;border-radius:15px;
+  font-family:var(--sans);font-size:9px;font-weight:650;
+  line-height:1.15;letter-spacing:.015em;text-align:center;
+  -webkit-appearance:none;appearance:none;
+}
+.tabbar .tab-icon{
+  display:grid;place-items:center;width:22px;height:22px;
+  font-family:var(--display);font-size:20px;font-weight:400;line-height:1;
+}
+.tabbar a[aria-current="page"],.tabbar button.active{
+  background:var(--rose-soft);color:var(--rose-strong);
+}
+.tabbar a:active,.tabbar button:active{transform:scale(.97)}
+@media(max-width:960px){
+  .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 0}
+  .topbar .brand{margin-right:auto}
+  .topbar-actions{margin-left:auto}
+  .main-nav{order:3;flex:1 0 100%;width:100%;justify-content:center;overflow-x:auto;scrollbar-width:none}
+  .main-nav::-webkit-scrollbar{display:none}
+}
+@media(max-width:600px){
+  .topbar{padding:calc(8px + env(safe-area-inset-top)) 0 9px;gap:8px}
+  .topbar .brand-name{font-family:var(--display);font-size:14px;letter-spacing:-.02em}
+  .topbar .brand-mark{width:34px;height:34px;border-radius:12px}
+  .topbar-actions{gap:6px}
+  .topbar-btn{width:35px;height:35px;min-width:35px;border-radius:12px}
+  .install-app{width:35px;min-width:35px;height:35px;min-height:35px;padding:0;font-size:0}
+  .install-app>span:first-child{font-size:17px}
+  .main-nav{display:none}
+  .tabbar{
+    left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 8px);
+    grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;
+    padding:6px;border-radius:19px;
+  }
+  .tabbar a,.tabbar button{min-height:49px;padding:5px 1px;gap:3px;font-size:8.5px}
+  .tabbar .tab-icon{width:21px;height:21px;font-size:19px}
+  .app{padding-bottom:calc(env(safe-area-inset-bottom) + 88px)}
+}
+@media(prefers-reduced-motion:reduce){.tabbar a:active,.tabbar button:active{transform:none}}
