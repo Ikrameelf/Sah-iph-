@@ -413,12 +413,39 @@ if(featureMode==="ai"||featureMode==="vibe"){if(!q){toast("Décris ton envie dan
 if(featureMode==="actor"||featureMode==="universe"){const name=$("feature-actor").value.trim()||q;if(!name){toast("Indique un acteur, une actrice ou un réalisateur.");return;}featureText("feature-description","Exploration de "+name+"…");try{const p=await tmdb("/search/person?query="+encodeURIComponent(name)+"&language="+lang),person=p.results?.[0];if(!person)throw Error("Personne introuvable.");const credits=await tmdb("/person/"+person.id+"/movie_credits?language="+lang),list=(credits.cast||[]).sort((a,b)=>(b.vote_count||0)-(a.vote_count||0)).slice(0,12);featureText("feature-description",person.name+" · filmographie et films populaires. Univers relié par ses collaborations.");featureResults(list);}catch(e){featureText("feature-description",e.message);}}
 if(featureMode==="blind"){if(!featureItems.length||surprise){const d=await tmdb("/trending/movie/week?language="+lang);featureItems=d.results||[];}if(!featureItems.length)return;featureResults([featureItems[Math.floor(Math.random()*featureItems.length)]],true);featureText("feature-description","Blind Date : aucun titre ni aucune affiche. Révèle le film quand tu es prêt·e.");}}
 function setupEpisodeTracker(){const select=$("episode-series");if(!select)return;const previous=select.value;select.innerHTML='<option value="">Choisir une série…</option>'+state.items.filter(x=>x.type==="tv"&&x.tmdbId).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");if(state.items.some(x=>String(x.id)===previous))select.value=previous;}
-async function loadFeatureEpisodes(){const item=state.items.find(x=>String(x.id)===$("episode-series").value),season=Number($("episode-season").value)||1,list=$("episode-checklist");if(!item){list.innerHTML="";return;}try{const data=await tmdb("/tv/"+item.tmdbId+"/season/"+season+"?language="+encodeURIComponent(state.language||"fr-FR")),key=item.id+":"+season,checked=state.cinemaFeatures.watchedEpisodes[key]||[],eps=data.episodes||[];list.innerHTML=eps.map(ep=>'<label class="episode-check"><input type="checkbox" data-episode="'+ep.episode_number+'" '+(checked.includes(ep.episode_number)?"checked":"")+'> Épisode '+ep.episode_number+" · "+esc(ep.name||"Sans titre")+(ep.air_date?" · "+esc(ep.air_date):"")+'</label>').join("");const done=eps.filter(ep=>checked.includes(ep.episode_number)).length,pct=eps.length?Math.round(done/eps.length*100):0;$("episode-season-progress").innerHTML='<strong>'+done+' / '+eps.length+' épisodes vus · '+pct+' %</strong><div class="feature-progress"><span style="width:'+pct+'%"></span></div>';}catch(e){list.innerHTML='<p class="muted">'+esc(e.message||"Impossible de charger cette saison.")+'</p>';}}
+let episodeRequestId=0;
+async function loadFeatureEpisodes(){
+ const request=++episodeRequestId,select=$("episode-series"),seasonSelect=$("episode-season"),list=$("episode-checklist"),progress=$("episode-season-progress");
+ const selectedId=select?.value,season=Number(seasonSelect?.value)||1,item=state.items.find(x=>String(x.id)===selectedId);
+ if(!item){if(list)list.innerHTML="";if(progress)progress.textContent="Sélectionne une série pour afficher ses épisodes.";return;}
+ if(list)list.innerHTML='<p class="muted">Chargement des épisodes…</p>';
+ try{
+  const data=await tmdb("/tv/"+encodeURIComponent(item.tmdbId)+"/season/"+season+"?language="+encodeURIComponent(state.language||"fr-FR"));
+  if(request!==episodeRequestId||select.value!==selectedId||Number(seasonSelect.value)!==season)return;
+  const key=item.id+":"+season,checked=state.cinemaFeatures.watchedEpisodes[key]||[],eps=data.episodes||[];
+  list.innerHTML=eps.map(ep=>'<label class="episode-check"><input type="checkbox" data-episode="'+Number(ep.episode_number)+'" '+(checked.includes(Number(ep.episode_number))?"checked":"")+'> Épisode '+Number(ep.episode_number)+" · "+esc(ep.name||"Sans titre")+(ep.air_date?" · "+esc(ep.air_date):"")+'</label>').join("")||'<p class="muted">Aucun épisode répertorié pour cette saison.</p>';
+  const done=eps.filter(ep=>checked.includes(Number(ep.episode_number))).length,pct=eps.length?Math.round(done/eps.length*100):0;
+  progress.innerHTML='<strong>'+done+' / '+eps.length+' épisodes vus · '+pct+' %</strong><div class="feature-progress"><span style="width:'+pct+'%"></span></div>';
+ }catch(e){if(request===episodeRequestId)list.innerHTML='<p class="muted">'+esc(e.message||"Impossible de charger cette saison.")+'</p>';}
+}
 document.querySelectorAll("[data-feature]").forEach(b=>b.addEventListener("click",()=>{featureMode=b.dataset.feature;document.querySelectorAll("[data-feature]").forEach(x=>x.classList.toggle("active",x===b));featureText("feature-description",({daily:"Le rendez-vous cinéma du jour.",gems:"Des films moins connus qui méritent une place.",bingo:"Coche tes défis au fil des séances.",blind:"Un rendez-vous mystère.",universe:"Films reliés par leurs interprètes et leurs collaborations."})[featureMode]||"Affinons ta prochaine découverte.");if(featureMode==="bingo")runFeature();}));
 $("feature-go")?.addEventListener("click",()=>runFeature(false));$("feature-surprise")?.addEventListener("click",()=>runFeature(true));
 $("feature-results")?.addEventListener("click",e=>{const b=e.target.closest("[data-reveal]");if(b){const m=featureItems[Number(b.dataset.reveal)];if(m)featureResults([m],false);featureText("feature-description","Surprise révélée !");}});
 $("feature-results")?.addEventListener("change",e=>{if(e.target.matches("[data-bingo]")){const n=Number(e.target.dataset.bingo),arr=state.cinemaFeatures.bingo||[];state.cinemaFeatures.bingo=e.target.checked?[...new Set([...arr,n])]:arr.filter(x=>x!==n);save();featureText("feature-description","Movie / TV Bingo · "+state.cinemaFeatures.bingo.length+"/10 défis cochés.");}});
-$("episode-series")?.addEventListener("change",async()=>{const item=state.items.find(x=>String(x.id)===$("episode-series").value);if(item?.tmdbId){try{const d=await tmdb("/tv/"+item.tmdbId+"?language="+encodeURIComponent(state.language||"fr-FR"));item.cachedDetails=d;save();$("episode-season").innerHTML=Array.from({length:Number(d.number_of_seasons)||1},(_,i)=>'<option value="'+(i+1)+'">Saison '+(i+1)+'</option>').join("");}catch(e){}}loadFeatureEpisodes();});
+$("episode-series")?.addEventListener("change",async()=>{
+ const request=++episodeRequestId,select=$("episode-series"),seasonSelect=$("episode-season"),selectedId=select.value,item=state.items.find(x=>String(x.id)===selectedId);
+ $("episode-checklist").innerHTML="";$("episode-season-progress").textContent="Chargement des saisons…";
+ if(!item?.tmdbId){$("episode-season-progress").textContent="Sélectionne une série pour afficher ses épisodes.";return;}
+ try{
+  const d=await tmdb("/tv/"+encodeURIComponent(item.tmdbId)+"?language="+encodeURIComponent(state.language||"fr-FR"));
+  if(request!==episodeRequestId||select.value!==selectedId)return;
+  item.cachedDetails=d;save();
+  const count=Math.max(1,Math.min(100,Number(d.number_of_seasons)||1)),previous=Number(seasonSelect.value)||1;
+  seasonSelect.innerHTML=Array.from({length:count},(_,i)=>'<option value="'+(i+1)+'">Saison '+(i+1)+'</option>').join("");
+  seasonSelect.value=String(Math.min(previous,count));
+  loadFeatureEpisodes();
+ }catch(e){if(request===episodeRequestId)$("episode-season-progress").textContent=e.message||"Impossible de charger les saisons.";}
+});
 $("episode-season")?.addEventListener("change",loadFeatureEpisodes);
 $("episode-checklist")?.addEventListener("change",e=>{if(!e.target.matches("[data-episode]"))return;const item=state.items.find(x=>String(x.id)===$("episode-series").value);if(!item)return;const key=item.id+":"+Number($("episode-season").value),n=Number(e.target.dataset.episode),arr=state.cinemaFeatures.watchedEpisodes[key]||[];state.cinemaFeatures.watchedEpisodes[key]=e.target.checked?[...new Set([...arr,n])]:arr.filter(x=>x!==n);save();loadFeatureEpisodes();});
 setupEpisodeTracker();
