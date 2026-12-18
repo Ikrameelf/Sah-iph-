@@ -1,5 +1,5 @@
-const CACHE="serie-au-hasard-v269";
-const FILES=["./","./index.html","./styles.css?v=227","./app.js?v=157","./ui.js?v=5","./diag.js?v=2","./manifest.webmanifest","./icon.svg"];
+const CACHE="serie-au-hasard-v270";
+const FILES=["./","./index.html","./styles.css?v=227","./app.js?v=158","./ui.js?v=5","./diag.js?v=2","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",e=>{
   e.waitUntil(
     caches.open(CACHE).then(c=>Promise.all(
