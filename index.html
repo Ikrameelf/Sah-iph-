@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-<link rel="stylesheet" href="./styles.css?v=225">
+<link rel="stylesheet" href="./styles.css?v=226">
 <title>Série au hasard — ton soir, ton choix</title>
 </head>
 <body>
@@ -357,6 +357,25 @@
       <div class="notebook-grid" id="notebook-grid"></div>
       <p class="muted" id="notebook-empty">Ton carnet est vide. Ajoute ta première cellule !</p>
     </section>
+  
+    <section class="feature-studio" id="cinema-studio">
+      <div class="section-heading"><p class="eyebrow">NOUVEAU · TON CINÉ-CLUB</p><h2>Explorer le cinéma autrement</h2><p class="muted">Des idées selon ton humeur, tes envies et tes découvertes.</p></div>
+      <div class="feature-tabs" role="group" aria-label="Outils cinéma">
+        <button type="button" data-feature="mood" class="active">Mon humeur</button><button type="button" data-feature="daily">Film du jour</button><button type="button" data-feature="gems">Hidden gems</button><button type="button" data-feature="color">Par couleurs</button><button type="button" data-feature="bingo">Bingo</button><button type="button" data-feature="ai">CineAI</button><button type="button" data-feature="actor">Acteurs</button><button type="button" data-feature="vibe">Ambiances</button><button type="button" data-feature="blind">Blind date</button><button type="button" data-feature="universe">Univers</button>
+      </div>
+      <div class="feature-panel"><div class="feature-controls" id="feature-controls">
+        <label for="feature-mood">Comment tu te sens ?</label><select id="feature-mood"><option value="35">Heureux·se</option><option value="18">Triste / mélancolique</option><option value="53">Stressé·e · besoin d'évasion</option><option value="12">Motivé·e / aventureux·se</option><option value="10749">Amoureux·se</option><option value="9648">Nostalgique / mystérieux·se</option></select>
+        <label for="feature-query">Décris ton envie ou un film de référence</label><input id="feature-query" placeholder="Ex. Interstellar mais plus sombre, fin inattendue…">
+        <label for="feature-actor">Acteur·rice ou réalisateur·rice</label><input id="feature-actor" placeholder="Ex. Florence Pugh">
+        <label for="feature-color">Palette visuelle</label><select id="feature-color"><option value="rouge">Rouge & passion</option><option value="bleu">Bleu & mélancolie</option><option value="pastel">Pastel & douceur</option><option value="noir">Noir et blanc</option><option value="chaud">Couleurs chaudes</option><option value="vert">Vert & nature</option></select>
+        <div class="feature-actions"><button type="button" class="primary small" id="feature-go">Trouver des films</button><button type="button" class="secondary small" id="feature-surprise">Surprends-moi</button></div>
+      </div><div id="feature-description" class="feature-description" aria-live="polite">Choisis une rubrique pour commencer ton exploration.</div><div id="feature-results" class="feature-results" aria-live="polite"></div></div>
+      <div class="episode-tracker"><div><p class="eyebrow">SUIVI DÉTAILLÉ</p><h3>Mes épisodes</h3><p class="muted">Coche chaque épisode vu et retrouve ta progression par saison.</p></div>
+        <label for="episode-series">Série de ta bibliothèque</label><select id="episode-series"><option value="">Choisir une série…</option></select>
+        <label for="episode-season">Saison</label><select id="episode-season"><option value="1">Saison 1</option></select>
+        <div id="episode-season-progress" class="feature-description">Sélectionne une série pour afficher ses épisodes.</div><div id="episode-checklist" class="episode-checklist"></div>
+      </div>
+    </section>
   </main>
 
 <dialog id="adventure-map" class="adventure-dialog"><div class="adventure-shell"><header class="adventure-header"><div><p class="eyebrow">Série au hasard · quête personnelle</p><h2 id="treasure-map-title">La carte au trésor</h2><p id="treasure-map-subtitle">Prépare ton expédition.</p></div><button type="button" class="close" id="adventure-close">×</button></header><details class="treasure-builder-disclosure"><summary>＋ Créer une nouvelle carte</summary><section class="treasure-builder"><div class="treasure-builder-intro">⚓ <div><strong>Préparer une expédition</strong><small>Choisis ton équipage dans ta bibliothèque.</small></div></div><div class="treasure-builder-fields"><label>Nom de l’aventure<input id="treasure-name" maxlength="70" value="Mon aventure pirate"></label><label>Nombre d’étapes<input id="treasure-step-count" type="number" min="1" max="50" value="7"></label><label>Parcours<select id="treasure-mode"><option value="mix">Films + séries</option><option value="tv">Séries uniquement</option><option value="movie">Films uniquement</option></select></label><label>Origine des titres<select id="treasure-source"><option value="both">Groupes + non entamés</option><option value="groups">Groupes uniquement</option><option value="not-started">Non entamés uniquement</option></select></label><label>Nom du trésor<input id="treasure-reward-title" maxlength="70" value="Bravo, exploratrice !"></label><label class="treasure-reward-field">Message du coffre<textarea id="treasure-reward-text" rows="2" maxlength="240">Tu as traversé toutes les îles. Le trésor est à toi !</textarea></label></div><button type="button" class="primary" id="adventure-create">Créer ma carte ✦</button><p id="treasure-create-status" class="treasure-create-status" role="status" aria-live="polite"></p></section></details><section class="treasure-map-area"><div class="treasure-map-compass">✥<small>N</small></div><div class="treasure-map-path" id="treasure-map-path"><div class="treasure-start">⛵ DÉPART</div><div class="treasure-chest">🔒 COFFRE FINAL</div></div><div class="treasure-step-detail" id="treasure-step-detail"><p>Crée une aventure pour découvrir ta carte.</p></div></section><section class="treasure-map-settings"><details><summary>Personnaliser le nom et la récompense</summary><div class="treasure-builder-fields"><label>Nom<input id="treasure-edit-name"></label><label>Récompense<input id="treasure-edit-reward-title"></label><label class="treasure-reward-field">Message<textarea id="treasure-edit-reward-text" rows="2"></textarea></label></div><button type="button" class="secondary" id="treasure-map-name-save">Enregistrer</button></details></section><section id="treasure-gallery" class="treasure-gallery"></section></div></dialog>
@@ -518,7 +537,7 @@
 /* Enregistrement unique du service worker avec une URL stable.
    Le numéro de version est dans le contenu de sw.js, jamais dans son URL. */
 (function(){
-  var BUILD="2026-12-18-1";
+  var BUILD="2026-12-18-2";
   try{localStorage.setItem("sah-build",BUILD);}catch(e){}
   if(!("serviceWorker" in navigator)||!navigator.onLine)return;
   var target=new URL("./sw.js",location.href).href;
@@ -540,7 +559,7 @@
   });
 })();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js?v=154"></script>
+<script src="./app.js?v=155"></script>
 <script src="./ui.js?v=5"></script>
 <script src="./diag.js?v=2"></script>
 </body>
