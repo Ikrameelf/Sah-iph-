@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.svg">
-<link rel="stylesheet" href="./styles.css?v=226">
+<link rel="stylesheet" href="./styles.css?v=227">
 <title>Série au hasard — ton soir, ton choix</title>
 </head>
 <body>
@@ -373,7 +373,7 @@
       <div class="episode-tracker"><div><p class="eyebrow">SUIVI DÉTAILLÉ</p><h3>Mes épisodes</h3><p class="muted">Coche chaque épisode vu et retrouve ta progression par saison.</p></div>
         <label for="episode-series">Série de ta bibliothèque</label><select id="episode-series"><option value="">Choisir une série…</option></select>
         <label for="episode-season">Saison</label><select id="episode-season"><option value="1">Saison 1</option></select>
-        <div id="episode-season-progress" class="feature-description">Sélectionne une série pour afficher ses épisodes.</div><div id="episode-checklist" class="episode-checklist"></div>
+        <div id="episode-season-progress" class="feature-description">Sélectionne une série pour afficher ses épisodes.</div><div class="episode-upcoming-panel"><p class="eyebrow">À VENIR</p><div id="episode-upcoming"><p class="muted">Les prochaines dates apparaîtront ici.</p></div></div><div id="episode-checklist" class="episode-checklist"></div>
       </div>
     </section>
   </main>
@@ -537,7 +537,7 @@
 /* Enregistrement unique du service worker avec une URL stable.
    Le numéro de version est dans le contenu de sw.js, jamais dans son URL. */
 (function(){
-  var BUILD="2026-12-18-3";
+  var BUILD="2026-12-18-4";
   try{localStorage.setItem("sah-build",BUILD);}catch(e){}
   if(!("serviceWorker" in navigator)||!navigator.onLine)return;
   var target=new URL("./sw.js",location.href).href;
@@ -559,7 +559,7 @@
   });
 })();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js?v=156"></script>
+<script src="./app.js?v=157"></script>
 <script src="./ui.js?v=5"></script>
 <script src="./diag.js?v=2"></script>
 </body>
