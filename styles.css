@@ -1235,3 +1235,40 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
 .treasure-map-tab-wrap[draggable="true"]:active{cursor:grabbing}
 .treasure-map-tab-wrap.is-dragging{opacity:.42;transform:scale(.97)}
 .treasure-map-tab-wrap[draggable="true"] .treasure-map-tab{cursor:grab}
+
+
+/* Ouverture douce et cosy de l'application. */
+.sah-welcome{
+  position:fixed;inset:0;z-index:3000;display:grid;place-items:center;
+  padding:24px;background:
+    radial-gradient(ellipse at 50% 42%,var(--surface) 0%,var(--bg) 72%);
+  color:var(--ink);pointer-events:none;
+  animation:sah-welcome-out 1.75s cubic-bezier(.2,.7,.25,1) .25s forwards;
+}
+.sah-welcome-inner{display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center}
+.sah-welcome-mark{
+  display:grid;place-items:center;width:68px;height:68px;border-radius:23px;
+  color:#fff;font:600 38px var(--display);
+  background:linear-gradient(145deg,var(--rose),#f49ab6 68%,var(--peach));
+  box-shadow:0 12px 30px -14px color-mix(in srgb,var(--rose) 65%,transparent);
+  animation:sah-mark-in .85s cubic-bezier(.18,.8,.25,1) both;
+}
+.sah-welcome-title{
+  font:600 clamp(25px,6vw,32px)/1.1 var(--display);letter-spacing:-.035em;
+  opacity:0;animation:sah-title-in .65s ease .28s forwards;
+}
+.sah-welcome-title span{color:var(--rose)}
+.sah-welcome-caption{
+  color:var(--muted);font-size:10px;font-weight:650;letter-spacing:.2em;
+  text-transform:uppercase;opacity:0;animation:sah-title-in .6s ease .48s forwards;
+}
+.sah-welcome-rule{
+  width:38px;height:1px;margin-top:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);animation:sah-rule-in .65s ease .55s forwards;
+}
+@keyframes sah-mark-in{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sah-title-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sah-rule-in{to{transform:scaleX(1)}}
+@keyframes sah-welcome-out{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.sah-welcome{display:none;animation:none}.sah-welcome *{animation:none;opacity:1}}
