@@ -1447,3 +1447,12 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
 .episode-check input{accent-color:#d94378;width:18px;height:18px;flex:0 0 auto}
 .feature-progress{height:8px;background:#f6e8ee;border-radius:99px;overflow:hidden;margin:8px 0}.feature-progress span{display:block;height:100%;background:linear-gradient(90deg,#e64e83,#f5b59f)}
 @media(max-width:600px){.feature-controls{grid-template-columns:1fr}.feature-results{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-studio{margin:20px 10px;padding:16px}.feature-film>div{padding:8px}}
+
+
+/* Upcoming episode release dates */
+.episode-upcoming-panel{margin:14px 0;padding:14px 16px;border:1px solid rgba(184,139,112,.2);border-radius:16px;background:linear-gradient(135deg,rgba(248,232,224,.55),rgba(255,255,255,.82))}
+.episode-upcoming-panel>.eyebrow{margin:0 0 9px;font-size:.67rem;letter-spacing:.14em;color:var(--muted,#8b7770)}
+.upcoming-episode{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(184,139,112,.14);font-size:.88rem}
+.upcoming-date{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent,#a96e78)}
+.upcoming-episode strong{display:inline-block;margin-right:5px;font-size:.78rem}
+@media(max-width:480px){.episode-upcoming-panel{padding:12px}.upcoming-episode{grid-template-columns:82px 1fr;font-size:.82rem}}
