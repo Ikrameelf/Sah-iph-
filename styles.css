@@ -1458,11 +1458,12 @@ html:not([data-theme="plum"]) #notebook-section .notebook-format button.note-tex
 @media(max-width:480px){.episode-upcoming-panel{padding:12px}.upcoming-episode{grid-template-columns:82px 1fr;font-size:.82rem}}
 
 
-/* Réorganisation des étapes des cartes au trésor */
-.treasure-stop-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;width:100%;}
+/* Réorganisation discrète des étapes des cartes au trésor */
+.treasure-stop-row{display:grid;grid-template-columns:minmax(0,1fr) 26px;align-items:center;gap:5px;width:100%;}
 .treasure-stop-row .treasure-stop{min-width:0;width:100%;}
-.treasure-stop-order{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;}
-.treasure-stop-order button{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(151,111,85,.22);border-radius:11px;background:rgba(255,255,255,.82);color:var(--ink,#55463f);font-size:17px;font-weight:700;line-height:1;box-shadow:0 2px 7px rgba(90,65,48,.07);}
-.treasure-stop-order button:disabled{opacity:.28;}
-.treasure-stop-order button:not(:disabled):active{transform:scale(.94);}
-@media(max-width:600px){.treasure-stop-row{gap:5px}.treasure-stop-order button{width:32px;height:32px}}
+.treasure-stop-order{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;}
+.treasure-stop-order button{width:25px;height:25px;display:grid;place-items:center;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;color:var(--muted,#9b8981);font-size:13px;font-weight:500;line-height:1;box-shadow:none;opacity:.72;transition:background .18s ease,border-color .18s ease,color .18s ease,opacity .18s ease,transform .18s ease;}
+.treasure-stop-order button:disabled{opacity:.16;}
+.treasure-stop-order button:not(:disabled):hover,.treasure-stop-order button:not(:disabled):focus-visible{opacity:1;color:var(--accent,#a96e78);background:rgba(169,110,120,.07);border-color:rgba(169,110,120,.13);outline:none;}
+.treasure-stop-order button:not(:disabled):active{transform:scale(.9);}
+@media(max-width:600px){.treasure-stop-row{gap:4px;grid-template-columns:minmax(0,1fr) 25px}.treasure-stop-order button{width:25px;height:25px}}
